@@ -17,18 +17,17 @@ Labels inside the parts list itself (the places `locations.locate` found) are
 left out: those rows are already outlined.
 """
 
-import hashlib
 import re
 from collections import Counter
 from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass
-from typing import Any
 
+from pdfplumber.display import PageImage
 from pdfplumber.page import Page
 
 from star_ground.bom_lib.designators import is_designator
 from star_ground.bom_lib.ocr import OcrBox, Recognizer, recognize, render_resolution
-from star_ground.bom_lib.pdf.guard import list_pages, open_pdf, parse_page
+from star_ground.bom_lib.pdf.guard import GuardedPage, list_pages, open_pdf, parse_page
 from star_ground.bom_lib.types import Location
 
 # The parts-list OCR's resolution: it reads 'R27' reliably at this size.
@@ -144,28 +143,23 @@ def _turned_back(box: OcrBox, width: float) -> OcrBox:
     return OcrBox(box.text, width - box.bottom, width - box.top, box.x0, box.x1)
 
 
-def _image_key(image: Mapping[str, Any]) -> str:
-    stream = image.get("stream")
-    data = stream.get_rawdata() if stream is not None else b""
-    return hashlib.sha256(data or repr(image["srcsize"]).encode()).hexdigest()
-
-
 def _images(
-    pages: Sequence[Page],
-) -> list[tuple[int, Page, tuple[float, float, float, float]]]:
+    pages: Sequence[GuardedPage],
+) -> list[tuple[int, GuardedPage, tuple[float, float, float, float]]]:
     """Each distinct image big enough to be a drawing: page number, page, box.
 
     Every one is read. Size doesn't pick out the board: Kliche Overdrive's
     wiring diagrams are bigger than its board render. Reading the drilling
     guides and photos too costs only the offline job's time.
     """
-    found: dict[str, tuple[int, Page, tuple[float, float, float, float]]] = {}
+    found: dict[str, tuple[int, GuardedPage, tuple[float, float, float, float]]] = {}
     for number, page in enumerate(pages):
         area = float(page.width * page.height)
         if not area > 0:
             continue
         parse_page(page, number, _SOURCE)
-        for image in page.images:
+        # The same image drawn again, on any page, has the same digest.
+        for image, key in zip(page.images, page.image_digests(), strict=True):
             box = (
                 max(float(image["x0"]), 0.0),
                 max(float(image["top"]), 0.0),
@@ -173,7 +167,6 @@ def _images(
                 min(float(image["bottom"]), float(page.height)),
             )
             size = (box[2] - box[0]) * (box[3] - box[1])
-            key = _image_key(image)
             if size / area >= _MIN_SHARE and key not in found:
                 found[key] = (number, page, box)
         page.close()  # Rendered later, parsed again then.
@@ -181,16 +174,17 @@ def _images(
 
 
 def _image_marks(
-    page: Page,
+    page: GuardedPage,
     number: int,
     box: tuple[float, float, float, float],
     wanted: Mapping[str, str],
     recognizer: Recognizer,
 ) -> Iterable[BoardMark]:
     x0, top, x1, _ = box
-    # pdfplumber renders the whole page, then crops it.
+    # The whole page is rendered, then cropped, as pdfplumber crops it.
     dpi = render_resolution(page.width, page.height, _DPI)
-    image = page.crop(box).to_image(resolution=dpi).original.convert("RGB")
+    whole = page.to_image(resolution=dpi).original
+    image = PageImage(page.crop(box), original=whole, resolution=dpi).original
     scale = 72 / dpi
 
     def placed(b: OcrBox) -> OcrBox:

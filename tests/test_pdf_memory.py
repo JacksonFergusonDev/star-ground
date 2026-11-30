@@ -355,9 +355,6 @@ SHAPE_HOGS = {
     "rectangles painted at once": _drawing(
         b"0 0 1 1 re " * ((guard.MAX_PAGE_CONTENT_BYTES - 100) // 11) + b"f"
     ),
-    "rectangles never painted": _drawing(
-        b"0 0 1 1 re " * ((guard.MAX_PAGE_CONTENT_BYTES - 100) // 11) + b"n"
-    ),
     "lines": _filling(b"0 0 m 1 1 l S "),
     "curves": _filling(b"0 0 m 1 1 2 2 3 3 c S "),
     "images": _drawing(
@@ -384,3 +381,28 @@ def test_page_whose_layout_takes_gigabytes_is_refused_as_it_grows(
     peak, error = _peak(lambda: _read(path))
     assert isinstance(error, HeavyPageError)
     assert peak < budget + 8 * MIB
+
+
+def test_path_never_painted_keeps_nothing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # pdfminer gathered a path's segments in Python until it was painted or
+    # dropped ('n'): 380,000 rectangles dropped took gigabytes, refused as
+    # they grew. pdfium gathers them in C++, within the bound on drawing
+    # instructions, and keeps nothing of a path it doesn't paint, so the
+    # page is read and its layout holds no shapes at all.
+    budget = 16 * MIB
+    monkeypatch.setattr(guard, "MAX_PAGE_LAYOUT_BYTES", budget)
+    path = tmp_path / "unpainted.pdf"
+    path.write_bytes(
+        _drawing(b"0 0 1 1 re " * ((guard.MAX_PAGE_CONTENT_BYTES - 100) // 11) + b"n")
+    )
+    peak, error = _peak(lambda: _read(path))
+    assert error is None
+    assert peak < budget + 8 * MIB
+    with guard.open_pdf(str(path), "Unpainted") as pdf:
+        (page,) = guard.list_pages(pdf, "Unpainted")
+        guard.parse_page(page, 0, "Unpainted")
+        assert not page.rects
+        assert not page.curves
+        assert "".join(c["text"] for c in page.chars) == "R1 10k"

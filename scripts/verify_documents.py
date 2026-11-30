@@ -20,8 +20,8 @@ Usage:
 
 import argparse
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from datetime import date
-from multiprocessing import Pool
 from pathlib import Path
 
 from rich.console import Console
@@ -86,8 +86,10 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 diagnostics.warning(f"Skipped {path.name}. {doc.pdf} isn't here.")
 
-    with Pool(args.workers) as pool:
-        graded = pool.map(_verify, docs, chunksize=4)
+    # Not multiprocessing's Pool: its processes are daemons, which can't
+    # start the worker that reads a PDF (`pdf.pdfium_worker`).
+    with ProcessPoolExecutor(args.workers) as pool:
+        graded = list(pool.map(_verify, docs, chunksize=4))
 
     verified = VerifiedList.load(args.out)
     today = date.today().isoformat()

@@ -1,9 +1,10 @@
 """How much a PDF page's drawing instructions run, and what a stream decodes to.
 
-A page is drawn by its content streams and the forms they draw. pdfminer
-decodes each stream whole before reading it. Streams compress about a
-thousandfold, and a crafted one far more, so a small upload can ask for
-gigabytes before a page's layout is bounded (`guard.GuardedPage`).
+A page is drawn by its content streams and the forms they draw. pdfium
+decodes each stream whole before reading it, and pdfminer each stream of a
+document's structure. Streams compress about a thousandfold, and a crafted
+one far more, so a small upload can ask for gigabytes before a page's
+objects are counted (`guard.GuardedPage`).
 `decoded` decodes a stream a piece at a time and stops as soon as it passes
 a bound; `content_bytes` adds up what a page runs, a form once for every
 time it's drawn.
@@ -49,7 +50,7 @@ class OpaqueStreamError(Exception):
 def content_bytes(page: PDFPage, bound: int) -> int | None:
     """How many bytes of drawing instructions the page runs, forms included.
 
-    A form counts every time it's drawn, however deeply, because pdfminer
+    A form counts every time it's drawn, however deeply, because pdfium
     runs it every time: the characters it draws are kept once for each. Its
     stream is decoded once, so a form drawn thousands of times, or forms
     drawing forms, ask for far more than the bytes in the file.

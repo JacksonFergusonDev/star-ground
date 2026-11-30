@@ -1,35 +1,38 @@
-"""Opens a PDF and parses its pages within bounds, for every reader of one.
+"""Opens a PDF and reads its pages within bounds, for every reader of one.
 
 A build document is a few hundred kilobytes; a hostile upload can ask a
-reader for gigabytes from far less. pdfminer decodes whatever a file says
-when it's asked, so each place Star Ground opens a PDF goes through here:
-`open_pdf` bounds what the structure decodes to as the file opens,
-`list_pages` the page count, and a page's layout (`GuardedPage`) what the
-page runs and what pdfminer keeps of it as it's laid out.
+reader for gigabytes from far less. So each place Star Ground opens a PDF
+goes through here: `open_pdf` bounds what the structure decodes to as
+pdfminer opens the file, `list_pages` the page count, and a page
+(`GuardedPage`) what it runs and what is kept of it as pdfium reads it.
+
+pdfminer reads the document's structure (its objects, page tree and page
+sizes), which pdfplumber is built on. pdfium reads each page's drawing, in a
+worker process of the document's own (`pdfium_worker`), and its characters,
+shapes and images become pdfplumber's objects (`pdfium_objects`).
 """
 
 import logging
 import numbers
 import zlib
-from collections.abc import Iterator, Sequence
+from collections.abc import Iterator
 from contextlib import contextmanager
 from io import BufferedReader, BytesIO
-from typing import Any, BinaryIO, NoReturn
+from typing import Any, BinaryIO, NoReturn, cast
 
 from pdfminer.layout import LTPage
-from pdfminer.pdfinterp import PDFGraphicState, PDFPageInterpreter, PDFResourceManager
+from pdfminer.pdfinterp import PDFResourceManager
 from pdfminer.pdfpage import PDFPage
 from pdfminer.pdfparser import PDFParser
 from pdfminer.pdftypes import PDFStream, resolve_all
 from pdfminer.psparser import PSStackEntry
-from pdfminer.utils import Matrix, PathSegment, Rect
-from pdfplumber.page import Page, PDFPageAggregatorWithMarkedContent
+from pdfplumber.display import DEFAULT_RESOLUTION, PageImage
+from pdfplumber.page import Page
 from pdfplumber.pdf import PDF
 from pdfplumber.utils.exceptions import MalformedPDFException, PdfminerException
 from pdfplumber.utils.pdfinternals import resolve_and_decode
 
 from star_ground.bom_lib.errors import (
-    CrowdedPageError,
     HeavyPageError,
     HeavyStreamError,
     StarGroundError,
@@ -38,6 +41,9 @@ from star_ground.bom_lib.errors import (
 )
 from star_ground.bom_lib.pdf.content import OpaqueStreamError, content_bytes, decoded
 from star_ground.bom_lib.pdf.crypt import CryptDocument
+from star_ground.bom_lib.pdf.fonts import page_fonts
+from star_ground.bom_lib.pdf.pdfium_objects import Limits, Matrix
+from star_ground.bom_lib.pdf.pdfium_worker import PdfiumDocument
 
 logger = logging.getLogger(__name__)
 
@@ -47,37 +53,27 @@ MAX_PDF_PAGES = 60
 # The most characters a page may hold. The sample documents' busiest page
 # holds 2,142, and a page of 6pt text about 10,000. Reading time grows with
 # the characters (a page of 60,000 takes seconds), so a page past this is
-# refused as it's laid out, before the rest of it is read.
+# refused from pdfium's count, before any character is made.
 MAX_PAGE_CHARS = 20_000
 # The most bytes of drawing instructions a page may run: its content streams
 # and the forms they draw, a form counted every time it's drawn (see
 # `content_bytes`). They compress a thousandfold or more, so this is what
-# stops a small upload asking pdfminer to decode gigabytes. Schematics and
+# stops a small upload asking pdfium to decode gigabytes. Schematics and
 # board art drawn as vector paths run the most: of the 1,241 build documents
 # in the local corpus, 11 have a page past 1 MiB and the busiest runs
 # 3,089,047 bytes (Tonepad Rebote 3 Delay, page 1).
 MAX_PAGE_CONTENT_BYTES = 4 << 20
-# The most memory a page's layout may take, estimated as pdfminer lays it
-# out (`_GuardedDevice`). Memory follows what a page draws, not its bytes: a
-# page of drawing instructions at the bound above takes about 90 MiB when
-# it's a schematic, and several GiB when it draws only tiny filled
-# rectangles or text. So each thing is counted as pdfminer hands it over,
-# and the page refused as soon as it passes this, before the rest is kept.
-# The corpus's busiest layouts are estimated at 107 MiB (GuitarPCB
-# DumbleTone Deluxe, page 2) and 99 MiB (Tonepad Rebote 3 Delay, page 1,
-# which tracemalloc measures at about 90 MiB); a schematic drawn the same way
-# up to the bound above would take about 170 MiB.
+# The most memory a page's objects may take, estimated from what pdfium
+# holds of the page before any object is made (`pdfium_objects`). Memory
+# follows what a page draws, not its bytes: a page of drawing instructions at
+# the bound above takes about 90 MiB when it's a schematic, and several GiB
+# when it draws only tiny filled rectangles or text, so a page is refused
+# from its counts before its objects are made. The corpus's busiest layouts
+# are estimated at 107 MiB (GuitarPCB DumbleTone Deluxe, page 2) and 99 MiB
+# (Tonepad Rebote 3 Delay, page 1, which tracemalloc measures at about 90
+# MiB); a schematic drawn the same way up to the bound above would take
+# about 170 MiB.
 MAX_PAGE_LAYOUT_BYTES = 192 << 20
-# What pdfminer and pdfplumber keep of each thing a page draws, measured
-# with tracemalloc on `Page.objects`: a character, a form or image, a painted
-# shape, and each point of a shape's path. A filled rectangle (five points)
-# takes about 4.2 KB, a line 2.9 KB, a curve 1.2 KB a segment.
-_CHAR_BYTES = 2_000
-_FIGURE_BYTES = 2_000
-_SHAPE_BYTES = 2_000
-_POINT_BYTES = 500
-# What each segment of a path takes while it's drawn, before it's painted.
-_SEGMENT_BYTES = 120
 # The most bytes all of a document's streams may decode to. pdfminer decodes
 # the streams holding a file's objects and cross-reference table as it opens
 # it, whole, and keeps what any stream decodes to. The sample documents'
@@ -170,176 +166,231 @@ class _GuardedParser(PDFParser):
         )
 
 
-class _GuardedDevice(PDFPageAggregatorWithMarkedContent):
-    """pdfplumber's layout device, refusing a page as soon as it's too big.
+def _page_matrix(page: PDFPage) -> Matrix:
+    """The matrix pdfminer lays a page out with, from its PDF coordinates.
 
-    pdfminer hands the device each thing a page draws, and the device keeps
-    it, so what the page's layout takes is counted here as it grows rather
-    than after the whole page is kept.
-
-    Args:
-        rsrcmgr: The document's resources.
-        page_number: The page, counting from 1.
-        laparams: pdfplumber's layout parameters.
+    Its rotation is applied and its MediaBox's corner moved to the origin,
+    as `PDFPageInterpreter.process_page` does.
     """
-
-    def __init__(
-        self, rsrcmgr: PDFResourceManager, page_number: int, laparams: Any
-    ) -> None:
-        super().__init__(rsrcmgr, pageno=page_number, laparams=laparams)
-        self._page_number = page_number
-        self._chars = 0
-        self._left = MAX_PAGE_LAYOUT_BYTES
-        self._painting = False
-
-    def _keep(self, size: int) -> None:
-        self._left -= size
-        if self._left < 0:
-            raise HeavyPageError(self._page_number)
-
-    def drawing(self, segments: int) -> None:
-        """Checks the layout has room for a path of this many segments.
-
-        Raises:
-            HeavyPageError: It would pass `MAX_PAGE_LAYOUT_BYTES`.
-        """
-        if segments * _SEGMENT_BYTES > self._left:
-            raise HeavyPageError(self._page_number)
-
-    def render_char(self, *args: Any, **kwargs: Any) -> float:
-        """Keeps a character, if the page holds few enough.
-
-        Raises:
-            CrowdedPageError: It's one past `MAX_PAGE_CHARS`.
-            HeavyPageError: The layout passes `MAX_PAGE_LAYOUT_BYTES`.
-        """
-        self._chars += 1
-        if self._chars > MAX_PAGE_CHARS:
-            raise CrowdedPageError(self._page_number, MAX_PAGE_CHARS)
-        self._keep(_CHAR_BYTES)
-        return super().render_char(*args, **kwargs)
-
-    def begin_figure(self, name: str, bbox: Rect, matrix: Matrix) -> None:
-        """Starts a form or image, if the layout has room.
-
-        Raises:
-            HeavyPageError: The layout passes `MAX_PAGE_LAYOUT_BYTES`.
-        """
-        self._keep(_FIGURE_BYTES)
-        super().begin_figure(name, bbox, matrix)
-
-    def paint_path(
-        self,
-        gstate: PDFGraphicState,
-        stroke: bool,
-        fill: bool,
-        evenodd: bool,
-        path: Sequence[PathSegment],
-    ) -> None:
-        """Keeps a painted path's shapes, if the layout has room.
-
-        A path is a shape for each move ('m', and 're' as pdfminer gives
-        it), and a point for each segment ('c' has three).
-
-        Raises:
-            HeavyPageError: The layout passes `MAX_PAGE_LAYOUT_BYTES`.
-        """
-        if self._painting:
-            # pdfminer paints a path of several shapes one shape at a time.
-            super().paint_path(gstate, stroke, fill, evenodd, path)
-            return
-        shapes = sum(segment[0] == "m" for segment in path)
-        points = sum(max(1, (len(segment) - 1) // 2) for segment in path)
-        self._keep(shapes * _SHAPE_BYTES + points * _POINT_BYTES)
-        self._painting = True
-        try:
-            super().paint_path(gstate, stroke, fill, evenodd, path)
-        finally:
-            self._painting = False
-
-
-class _Path(list[PathSegment]):
-    """A path being drawn, refused once the layout has no room for it.
-
-    pdfminer gathers a path's segments until it's painted or dropped ('n'),
-    so a page can draw a path of millions of them without painting any.
-
-    Args:
-        device: The page's device, whose layout the path takes room from.
-    """
-
-    def __init__(self, device: _GuardedDevice) -> None:
-        super().__init__()
-        self._device = device
-
-    def append(self, segment: PathSegment) -> None:
-        """Adds a segment, if the layout has room.
-
-        Raises:
-            HeavyPageError: The path would pass `MAX_PAGE_LAYOUT_BYTES`.
-        """
-        self._device.drawing(len(self) + 1)
-        super().append(segment)
-
-
-class _GuardedInterpreter(PDFPageInterpreter):
-    """pdfminer's interpreter, drawing each path as a `_Path`."""
-
-    device: _GuardedDevice
-
-    @property
-    def curpath(self) -> list[PathSegment]:
-        """The path being drawn."""
-        return self._path
-
-    @curpath.setter
-    def curpath(self, segments: list[PathSegment]) -> None:
-        # pdfminer starts each path with a new list.
-        self._path = _Path(self.device)
-        self._path.extend(segments)
+    x0, y0, x1, y1 = page.mediabox
+    match page.rotate:
+        case 90:
+            return (0, -1, 1, 0, -y0, x1)
+        case 180:
+            return (-1, 0, 0, -1, x1, y1)
+        case 270:
+            return (0, 1, -1, 0, y1, -x0)
+    return (1, 0, 0, 1, -x0, -y0)
 
 
 class GuardedPage(Page):
-    """A pdfplumber page laid out within bounds."""
+    """A pdfplumber page whose objects pdfium reads, within bounds.
+
+    pdfplumber lays a page out with pdfminer and makes its objects of the
+    layout; this makes the same objects of what pdfium reads
+    (`pdfium_objects`), in a worker process (`pdfium_worker`). pdfminer
+    still reads the document's structure: its page tree, each page's size,
+    and how many bytes its drawing instructions run.
+    """
+
+    pdf: GuardedPDF
 
     @property
     def layout(self) -> LTPage:
-        """The page's layout, as pdfplumber's, laid out once.
+        """Not kept: pdfium reads the page, not pdfminer's layout.
+
+        Raises:
+            AttributeError: Always.
+        """
+        raise AttributeError("A GuardedPage has no pdfminer layout")
+
+    def parse_objects(self) -> dict[str, list[dict[str, Any]]]:
+        """The page's characters, shapes and images, as pdfplumber's objects.
 
         Raises:
             HeavyPageError: Its drawing instructions pass
-                `MAX_PAGE_CONTENT_BYTES`, or its layout
+                `MAX_PAGE_CONTENT_BYTES`, or its objects
                 `MAX_PAGE_LAYOUT_BYTES`.
             CrowdedPageError: It holds more than `MAX_PAGE_CHARS` characters.
-            PdfminerException: pdfminer can't read it.
+            UnreadablePdfError: pdfium can't read it.
+            CrashedPageError: It crashed pdfium.
+            HeavyStreamError: Its streams decode to more than the document's
+                budget.
+            PdfminerException: pdfminer can't read the streams it draws.
         """
-        if not hasattr(self, "_layout"):
-            if content_bytes(self.page_obj, MAX_PAGE_CONTENT_BYTES) is None:
-                raise HeavyPageError(self.page_number)
-            device = _GuardedDevice(
-                self.pdf.rsrcmgr, self.page_number, self.pdf.laparams
-            )
-            try:
-                _GuardedInterpreter(self.pdf.rsrcmgr, device).process_page(
-                    self.page_obj
+        try:
+            ran = content_bytes(self.page_obj, MAX_PAGE_CONTENT_BYTES)
+        except StarGroundError:
+            raise
+        except Exception as e:
+            # pdfminer can't read the structure the page draws with.
+            raise PdfminerException(e) from e
+        if ran is None:
+            raise HeavyPageError(self.page_number)
+        read = self.pdf.pdfium.read_page(
+            self.page_number - 1,
+            _page_matrix(self.page_obj),
+            Limits(MAX_PAGE_CHARS, MAX_PAGE_LAYOUT_BYTES),
+            page_fonts(self.page_obj, self.pdf.rsrcmgr),
+        )
+        objects: dict[str, list[dict[str, Any]]] = {}
+        number = self.page_number
+        if read.chars:
+            objects["char"] = [
+                self._placed(
+                    {
+                        "x0": c.x0,
+                        "y0": c.y0,
+                        "x1": c.x1,
+                        "y1": c.y1,
+                        "width": c.x1 - c.x0,
+                        "height": c.y1 - c.y0,
+                        "matrix": c.matrix,
+                        "fontname": c.fontname,
+                        "adv": c.adv,
+                        "upright": c.upright,
+                        "size": c.size,
+                        "mcid": c.mcid,
+                        "tag": c.tag,
+                        "object_type": "char",
+                        "page_number": number,
+                        "text": c.text,
+                        "stroking_color": c.stroking_color,
+                        "non_stroking_color": c.non_stroking_color,
+                    }
                 )
-            except StarGroundError:
-                raise
-            except Exception as e:
-                raise PdfminerException(e) from e
-            self._layout = device.get_result()
-        return self._layout
+                for c in read.chars
+            ]
+        for p in read.paths:
+            objects.setdefault(p.object_type, []).append(
+                self._placed(
+                    {
+                        "x0": p.x0,
+                        "y0": p.y0,
+                        "x1": p.x1,
+                        "y1": p.y1,
+                        "width": p.x1 - p.x0,
+                        "height": p.y1 - p.y0,
+                        "pts": [self.point2coord(pt) for pt in p.pts],
+                        "linewidth": p.linewidth,
+                        "stroke": p.stroke,
+                        "fill": p.fill,
+                        "evenodd": p.evenodd,
+                        "stroking_color": p.stroking_color,
+                        "non_stroking_color": p.non_stroking_color,
+                        "mcid": p.mcid,
+                        "tag": p.tag,
+                        "object_type": p.object_type,
+                        "page_number": number,
+                        "path": [
+                            (op, *map(self.point2coord, points))
+                            for op, *points in p.path
+                        ],
+                        "dash": p.dash,
+                    }
+                )
+            )
+        if read.images:
+            objects["image"] = [
+                self._placed(
+                    {
+                        "x0": i.x0,
+                        "y0": i.y0,
+                        "x1": i.x1,
+                        "y1": i.y1,
+                        "width": i.x1 - i.x0,
+                        "height": i.y1 - i.y0,
+                        "srcsize": i.srcsize,
+                        "mcid": i.mcid,
+                        "tag": i.tag,
+                        "object_type": "image",
+                        "page_number": number,
+                    }
+                )
+                for i in read.images
+            ]
+        return objects
+
+    def _placed(self, attr: dict[str, Any]) -> dict[str, Any]:
+        """An object placed on the page as pdfplumber's `process_object` places it.
+
+        pdfminer measures from the MediaBox's corner, upwards; pdfplumber
+        from the page's top, in the document's coordinates.
+        """
+        mb_x0, mb_top = self.mediabox[:2]
+        attr["top"] = (self.height - attr["y1"]) + mb_top
+        attr["bottom"] = (self.height - attr["y0"]) + mb_top
+        attr["doctop"] = self.initial_doctop + attr["top"]
+        if mb_x0 != 0:
+            attr["x0"] = attr["x0"] + mb_x0
+            attr["x1"] = attr["x1"] + mb_x0
+        return attr
+
+    def image_digests(self) -> list[str]:
+        """A digest of each image's data, in the order `images` lists them.
+
+        Two images with the same data have the same digest, on any page.
+
+        Raises:
+            The errors of `parse_objects`.
+        """
+        return self.pdf.pdfium.image_digests(self.page_number - 1)
+
+    def to_image(
+        self,
+        resolution: float | None = None,
+        width: float | None = None,
+        height: float | None = None,
+        antialias: bool = False,
+        force_mediabox: bool = False,
+    ) -> PageImage:
+        """The page rendered as pdfplumber renders it, by pdfium's worker.
+
+        pdfplumber renders with pdfium in the server's own process; this
+        renders in the document's worker, where a crash stops only the
+        worker. Only a resolution is taken, and no antialiasing.
+
+        Args:
+            resolution: Pixels per inch (72 by default).
+            width: Not taken.
+            height: Not taken.
+            antialias: Not taken.
+            force_mediabox: Whether to show the MediaBox rather than the
+                CropBox.
+
+        Raises:
+            ValueError: A width, height or antialiasing was asked for.
+            CrashedPageError: Rendering crashed pdfium.
+        """
+        if width is not None or height is not None or antialias:
+            raise ValueError("A guarded page renders at a resolution only")
+        resolution = resolution or DEFAULT_RESOLUTION
+        original = self.pdf.pdfium.render(self.page_number - 1, resolution / 72)
+        return PageImage(
+            self,
+            original=original,
+            resolution=resolution,
+            force_mediabox=force_mediabox,
+        )
 
 
 class GuardedPDF(PDF):
     """A pdfplumber document that decodes within bounds.
 
     pdfplumber builds its parser itself, so this builds the document as
-    pdfplumber does, with a parser of its own.
+    pdfplumber does, with a parser of its own. Its pages are read by pdfium,
+    in a worker started when the first page is read and stopped when the
+    document closes.
+
+    Args:
+        stream: The open file.
+        source_name: The document, for the log.
     """
 
-    def __init__(self, stream: BufferedReader | BytesIO) -> None:
+    def __init__(self, stream: BufferedReader | BytesIO, source_name: str) -> None:
         # pdfplumber's constructor, but for the parser it makes.
+        self._source_name = source_name
+        self._pdfium: PdfiumDocument | None = None
         self.stream = stream
         self.stream_is_external = False
         self.path = None
@@ -366,8 +417,22 @@ class GuardedPDF(PDF):
                 logger.info("Metadata key %s could not be read: %s", key, e)
 
     @property
-    def pages(self) -> list[Page]:
-        """The pages, as pdfplumber lists them, each laid out within bounds."""
+    def pdfium(self) -> PdfiumDocument:
+        """The document open in pdfium's worker, opened when first asked for.
+
+        Raises:
+            UnreadablePdfError: pdfium can't open it.
+            CrashedPageError: It crashed pdfium as it opened.
+            HeavyStreamError: pdfium took far too long to open it.
+        """
+        if self._pdfium is None:
+            self.stream.seek(0)
+            self._pdfium = PdfiumDocument(self.stream.read(), self._source_name)
+        return self._pdfium
+
+    @property
+    def pages(self) -> list[GuardedPage]:  # type: ignore[override]
+        """The pages, as pdfplumber lists them, each read within bounds."""
         if not hasattr(self, "_pages"):
             self._pages: list[Page] = []
             doctop = 0.0
@@ -375,7 +440,7 @@ class GuardedPDF(PDF):
                 page = GuardedPage(self, page_obj, number, initial_doctop=doctop)
                 self._pages.append(page)
                 doctop += float(page.height)
-        return self._pages
+        return cast(list[GuardedPage], self._pages)
 
     def _page_objs(self) -> Iterator[PDFPage]:
         """The page tree's pages, failing as pdfplumber's listing does."""
@@ -389,15 +454,17 @@ class GuardedPDF(PDF):
                 raise PdfminerException(e) from e
 
     def close(self) -> None:
-        """Closes the file, and the pages that were listed.
+        """Closes the file, the pages that were listed, and pdfium's worker.
 
-        Unlike pdfplumber's, this doesn't list them first, which fails the
-        same way for a damaged page tree.
+        Unlike pdfplumber's, this doesn't list the pages first, which fails
+        the same way for a damaged page tree.
         """
         pages = getattr(self, "_pages", ())
         self.flush_cache()
         for page in pages:
             page.close()
+        if self._pdfium is not None:
+            self._pdfium.close()
         if not self.stream_is_external:
             self.stream.close()
 
@@ -421,7 +488,7 @@ def open_pdf(source: str | bytes, source_name: str) -> Iterator[GuardedPDF]:
     stream: BufferedReader | BytesIO | None = None
     try:
         stream = BytesIO(source) if isinstance(source, bytes) else open(source, "rb")  # noqa: SIM115
-        pdf = GuardedPDF(stream)
+        pdf = GuardedPDF(stream, source_name)
     except StarGroundError:
         if stream is not None:
             stream.close()
@@ -464,7 +531,7 @@ def _unsized(page: PDFPage) -> bool:
     return rotation is not None and not isinstance(rotation, numbers.Number)
 
 
-def list_pages(pdf: PDF, source_name: str) -> list[Page]:
+def list_pages(pdf: GuardedPDF, source_name: str) -> list[GuardedPage]:
     """The PDF's pages, as pdfplumber lists them, if there aren't too many.
 
     Listing them reads the page tree and each page's size, so a damaged file
@@ -502,25 +569,27 @@ def _refuse(error: Exception, message: str) -> NoReturn:
 
 
 def parse_page(page: Page, number: int, source_name: str) -> None:
-    """Lays out a page's drawing, if it's readable and not far too big.
+    """Reads a page's drawing, if it's readable and not far too big.
 
-    pdfplumber lays out a page when its contents are first asked for, so
-    every reader of a page calls this first.
+    pdfplumber reads a page when its contents are first asked for, so every
+    reader of a page calls this first.
 
     Args:
-        page: The page, as `list_pages` lists it, not yet laid out.
+        page: The page, as `list_pages` lists it, not yet read.
         number: The page, counting from 0.
         source_name: The document, for the log.
 
     Raises:
         HeavyPageError: Its drawing instructions pass `MAX_PAGE_CONTENT_BYTES`,
-            or its layout `MAX_PAGE_LAYOUT_BYTES`.
-        UnreadablePdfError: pdfminer can't read them.
+            or its objects `MAX_PAGE_LAYOUT_BYTES`.
+        UnreadablePdfError: pdfminer can't read its structure, or pdfium its
+            drawing.
         CrowdedPageError: It holds more than `MAX_PAGE_CHARS` characters.
         HeavyStreamError: Its streams decode to more than the document's
             budget.
+        CrashedPageError: It crashed pdfium.
     """
     try:
-        page.layout  # noqa: B018
+        page.objects  # noqa: B018
     except PdfminerException as e:
         _refuse(e, f"Couldn't read page {number + 1} of {source_name}: {e}")

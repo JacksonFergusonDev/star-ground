@@ -141,15 +141,36 @@ def test_a_page_with_a_readable_size_is_read(tmp_path):
     assert [ref for part in result.inventory.values() for ref in part.refs] == ["R1"]
 
 
-def test_a_page_pdfminer_cant_draw_is_explained(tmp_path):
-    """pdfminer parses a page's drawing only when its contents are first read."""
-    # The page draws a form whose matrix is text, which pdfminer can't multiply.
+def test_a_page_pdfium_cant_read_is_explained(tmp_path):
+    """pdfminer lists the pages; pdfium reads them, and can fail where it didn't."""
+    # The catalog's page tree is missing: pdfminer finds the page by scanning
+    # the file's objects, and pdfium can't open the file at all.
+    path = tmp_path / "damaged.pdf"
+    path.write_bytes(
+        assemble(
+            b"<< /Type /Catalog /Pages 9 0 R >>",
+            b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+            b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R "
+            b"/Resources << /Font << /F1 5 0 R >> >> >>",
+            stream(b"BT /F1 10 Tf 50 700 Td (R1 10k) Tj ET"),
+            b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+        )
+    )
+    with pytest.raises(UnreadablePdfError):
+        parse_pdf(str(path), "Damaged")
+    error = _read(path.read_bytes())
+    assert error == UnreadablePdfError().as_read_error()
+    assert error.bug is None
+
+
+def test_a_damaged_form_leaves_the_rest_of_the_page_read(tmp_path):
+    """A form pdfminer couldn't draw failed its whole page; pdfium skips it."""
+    # The form's matrix is text, which pdfminer couldn't multiply.
     form = stream(
         b"BT /F1 10 Tf (R2 22k) Tj ET",
         "/Subtype /Form /BBox [0 0 9 9] /Matrix [(a) 0 0 1 0 0] ",
     )
     path = tmp_path / "damaged.pdf"
     path.write_bytes(_one_page(_LETTER, "/XObject << /Fm0 6 0 R >>", b"/Fm0 Do", form))
-    with pytest.raises(UnreadablePdfError):
-        parse_pdf(str(path), "Damaged")
-    assert _read(path.read_bytes()).bug is None
+    result = parse_pdf(str(path), "Damaged")
+    assert [ref for part in result.inventory.values() for ref in part.refs] == ["R1"]

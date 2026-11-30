@@ -123,6 +123,11 @@ show_error_codes = true
 show_error_context = true
 explicit_package_bases = true
 
+# pypdfium2 ships ctypes bindings without type information.
+[[tool.mypy.overrides]]
+module = ["pypdfium2", "pypdfium2.*"]
+ignore_missing_imports = true
+
 [[tool.mypy.overrides]]
 module = ["tests.*"]
 disallow_untyped_defs = false
