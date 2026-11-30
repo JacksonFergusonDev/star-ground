@@ -62,20 +62,22 @@ REQUEST_SECONDS = 60.0
 # How long a closed worker is given to exit before it's killed.
 _EXIT_SECONDS = 1.0
 # The most address space a worker may map, on Linux (`RLIMIT_AS`), so a
-# file pdfium reads past every other bound fails its page rather than the
-# instance. A worker starts at about 100 MiB (Python, pdfium, Pillow).
-# Reading the corpus's busiest pages (Tonepad Rebote 3 Delay, GuitarPCB
-# DumbleTone Deluxe) peaks at about 235 MiB, and a page of tiny shapes at
-# `guard.MAX_PAGE_CONTENT_BYTES` at about 300 MiB. Rendering a page for OCR
-# takes the most: a Five Cats insert's 16-megapixel render of a large photo
-# needs about 850 MiB (it fails at 768). Cloud Run gives an instance 2 GiB
-# for 4 requests at once; workers stay far below this bound in resident
-# memory, and if several near it at once the kernel's kill of one is told
-# as a heavy page (`death_error`). A worker past the bound fails its page:
-# Python's allocations raise MemoryError (`HeavyPageError`), pdfium's end
-# the worker (`CrashedPageError`). macOS doesn't enforce the limit, so it's
-# left unset there.
-MEMORY_BYTES = 1 << 30
+# file pdfium reads past every other bound fails its page rather than
+# taking the instance. A worker starts at about 100 MiB (Python, pdfium,
+# Pillow). Reading the corpus's busiest pages (Tonepad Rebote 3 Delay,
+# GuitarPCB DumbleTone Deluxe) peaks at about 235 MiB, and a page of tiny
+# shapes at `guard.MAX_PAGE_CONTENT_BYTES` at about 300 MiB. Rendering a page
+# for OCR takes far more, since pdfium decodes a page's photos whole: of the
+# 128 Five Cats documents, 4 need over 1 GiB, and the wiring diagram of the
+# vintage Fuzz Face needs about 2 GiB (it fails at 1.5). So the bound is set
+# above what any build document needs rather than at a share of Cloud Run's
+# 2 GiB for 4 requests at once: a worker's resident memory stays well below
+# what it maps, and when the instance runs short the kernel's kill of a
+# worker is told as a heavy page (`death_error`). A worker past the bound
+# fails its page: Python's allocations raise MemoryError (`HeavyPageError`),
+# pdfium's end the worker (`CrashedPageError`). macOS doesn't enforce the
+# limit, so it's left unset there.
+MEMORY_BYTES = 3 << 30
 
 _CONTEXT = multiprocessing.get_context("forkserver")
 # The fork server imports pdfium and this module once, for every worker, and
