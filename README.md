@@ -164,7 +164,7 @@ See [tests/README.md](tests/README.md) for how to run each layer.
 - **uv**: dependency management and locking
 - **FastAPI**: the HTTP API
 - **Astro, Svelte 5**: the website and the app
-- **pdfplumber**: PDF words, lines and tables
+- **pdfplumber** and **pdfium** (pypdfium2): PDF words, lines and tables, read by pdfium in a worker process of their own
 - **RapidOCR**: OCR for image-only parts lists (ONNX runtime)
 - **pyparsing**: the value grammar
 - **Typst**: the build book and labels, set in DM Sans and JetBrains Mono

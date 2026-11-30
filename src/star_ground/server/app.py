@@ -10,6 +10,9 @@ website (`Settings.site_dir`), it serves that too, at `/`, so one process is a
 whole Star Ground: the Docker image runs it that way.
 """
 
+import threading
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from typing import Any
 
 from fastapi import FastAPI, Request
@@ -26,6 +29,7 @@ from star_ground.bom_lib.errors import (
     StarGroundError,
     record_bug,
 )
+from star_ground.bom_lib.pdf import pdfium_worker
 from star_ground.server.limits import BodySizeLimit
 from star_ground.server.models import (
     BuildNotChosen,
@@ -87,6 +91,17 @@ class _BugBoundary:
             await JSONResponse(body.model_dump(), status_code=500)(scope, receive, send)
 
 
+@asynccontextmanager
+async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
+    """Starts pdfium's fork server and a worker as the server starts.
+
+    They start on a thread of their own, so the server answers at once; a
+    document read before they're ready waits for them.
+    """
+    threading.Thread(target=pdfium_worker.warm, daemon=True).start()
+    yield
+
+
 def create_app(settings: Settings | None = None) -> FastAPI:
     """Builds the API.
 
@@ -104,6 +119,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         docs_url="/api/docs",
         redoc_url=None,
         openapi_url="/api/openapi.json",
+        lifespan=_lifespan,
     )
     app.state.services = Services.for_settings(settings)
     app.add_middleware(BodySizeLimit, max_bytes=settings.max_body_bytes)

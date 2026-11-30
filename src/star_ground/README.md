@@ -17,7 +17,7 @@ Everything in `src/` except `server/` is the **backend**: it imports no web fram
 - **`bom_lib/ingest.py`**: Turns one parts-list row into inventory parts, for every input format: expands ranges, classifies, catches duplicates, adds IC sockets.
 - **`bom_lib/choices.py`**: Picks the first value where a document offers several (`1M to 2M2`, `15k or 22k`), and says what the builder may choose instead.
 - **`bom_lib/enrichment.py`**: Reads a table's TYPE and NOTES columns into the value (`1n` + `Film`).
-- **`bom_lib/pdf/`**: The build document reader. It maps ruled PDF tables using `pdfplumber`, then runs a column-aware layout pass to recover everything the tables missed (or everything, for borderless multi-column parts lists).
+- **`bom_lib/pdf/`**: The build document reader. pdfium reads each page in a worker process (`pdfium_worker`), `pdfplumber` maps its ruled tables, and a column-aware layout pass recovers everything the tables missed (or everything, for borderless multi-column parts lists).
   - **`document.py`** opens the PDF, cleans up its pages (overprint, skew, footnote marks, another program's OCR layer) and guesses the title. It refuses a damaged page, or one that asks for far more work than a build document's, as a `StarGroundError` before reading it; `content.py` measures a page's drawing instructions without decoding more than the bound.
   - **`reading.py`** runs the readers over the pages and assembles the builds (`assemble.py`); `self_check.py` then checks the reading against the pages. OCR'd pages come through the same function.
   - **The readers:** `ruled.py` reads ruled tables, `text_tables.py` and `bom_table.py` read unruled `Part | Value | Type` tables, and `listings.py` reads `R1 10k` listings that `scan.py` finds.

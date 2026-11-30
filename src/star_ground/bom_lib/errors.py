@@ -172,6 +172,26 @@ class HeavyPageError(StarGroundError):
         )
 
 
+class CrashedPageError(StarGroundError):
+    """A PDF that stopped the PDF reader (pdfium) as it read a page.
+
+    pdfium reads pages in a process of its own (`pdf.pdfium_worker`), so a
+    file that crashes it, damaged or built to, stops only its own reading.
+
+    Args:
+        page: The page, counting from 1, or None when the file was opening.
+    """
+
+    kind = ErrorKind.UNREADABLE_PDF
+
+    def __init__(self, page: int | None) -> None:
+        where = "This PDF" if page is None else f"Page {page} of this PDF"
+        super().__init__(
+            f"{where} is damaged in a way that stopped Star Ground reading it.",
+            "Try downloading it again, or open it and print it to a new PDF.",
+        )
+
+
 class HeavyStreamError(StarGroundError):
     """A PDF whose compressed data decompresses to far more than a build document's.
 
