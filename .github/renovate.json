@@ -71,6 +71,18 @@
         "grouped"
       ],
       "prPriority": 5
+    },
+    {
+      "description": "pypdfium2 reads every PDF's text: give each bump a PR of its own, never automerged, to check with scripts/compare_readings.py on the corpus.",
+      "matchPackageNames": [
+        "pypdfium2"
+      ],
+      "groupName": "pypdfium2",
+      "automerge": false,
+      "labels": [
+        "dependencies",
+        "pdf-reader"
+      ]
     }
   ]
 }
