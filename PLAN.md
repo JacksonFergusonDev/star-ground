@@ -128,8 +128,11 @@ The public repository holds publisher PDFs in `raw_boms/` (11, the presets' sour
 Results, measured 2026-10-28 on v2.5.0 in `us-central1` (2 vCPU, 2 GiB):
 
 - **`X-Forwarded-For`:** Cloud Run appends the client's address as the last entry. Thirty-two requests from one machine, each claiming a different address, were limited as one client after 30.
+
 - **Cold start:** 6.5 s for `/api/health` after idle, then about 30 ms. Startup CPU boost is on.
+
 - **Text documents:** pasting a list returns in about 0.1 s from a warm instance.
+
 - **OCR** (three Five Cats documents with image parts lists, server-side time):
 
   | Document | M3 (wall, CPU) | Cloud Run, first generation | Cloud Run, second generation |
