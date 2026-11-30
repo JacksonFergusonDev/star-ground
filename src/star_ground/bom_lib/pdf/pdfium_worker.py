@@ -292,44 +292,55 @@ class PdfiumDocument:
     Every answer that isn't what was asked for is raised as the error the
     builder sees, on the page it was read for.
 
+    The worker is sent the document at once, and opens it while the caller
+    goes on; whether it could is known at the first request (`pages`).
+
     Args:
         data: The PDF's bytes.
         source_name: The document, for the log.
-
-    Raises:
-        UnreadablePdfError: pdfium can't open the file.
-        CrashedPageError: The file crashed pdfium as it opened.
-        HeavyStreamError: Opening it took longer than `REQUEST_SECONDS`.
     """
 
     def __init__(self, data: bytes, source_name: str) -> None:
         self._source_name = source_name
+        # The page being read ahead, and answers to pages read ahead.
+        self._ahead: PageRequest | None = None
+        self._early: dict[int, Answer] = {}
         started = _STANDBY.take(WORKER)
         self._process = started.process
         self._connection = started.connection
         self._closer = weakref.finalize(self, _stop, self._process, self._connection)
         with contextlib.suppress(OSError):  # It died; receiving says how.
             self._connection.send_bytes(data)
-        opened = self._receive(None)
-        if isinstance(opened, Refused):
-            self.close()
-            logger.info("pdfium couldn't open %s", source_name)
-            raise UnreadablePdfError
-        if not isinstance(opened, Opened):
-            self.close()
-            raise WorkerBugError(f"The worker answered {opened!r} to the document")
-        self.pages = opened.pages
+        self._pages: int | None = None
 
-    def read_page(
-        self, index: int, ctm: Matrix, limits: Limits, fonts: dict[str, FontFacts]
-    ) -> PageObjects:
-        """A page's objects (`PageReader.read`).
+    @property
+    def pages(self) -> int:
+        """How many pages pdfium finds, once it has opened the document.
+
+        The worker opens it while pdfminer does, and this waits for it.
+
+        Raises:
+            UnreadablePdfError: pdfium can't open the file.
+            CrashedPageError: The file crashed pdfium as it opened.
+            HeavyStreamError: Opening it took longer than `REQUEST_SECONDS`.
+        """
+        if self._pages is None:
+            opened = self._receive(None)
+            if isinstance(opened, Refused):
+                self.close()
+                logger.info("pdfium couldn't open %s", self._source_name)
+                raise UnreadablePdfError
+            if not isinstance(opened, Opened):
+                self.close()
+                raise WorkerBugError(f"The worker answered {opened!r} to the document")
+            self._pages = opened.pages
+        return self._pages
+
+    def read_page(self, request: PageRequest) -> PageObjects:
+        """A page's objects (`PageReader.read`), read ahead or now.
 
         Args:
-            index: The page, counting from 0.
-            ctm: pdfminer's matrix from the PDF's coordinates to the page's.
-            limits: The most the page may keep.
-            fonts: The page's fonts, as pdfminer measures them.
+            request: The page, and what reading it takes.
 
         Raises:
             CrowdedPageError: It holds more than `limits.chars` characters.
@@ -340,10 +351,28 @@ class PdfiumDocument:
             CrashedPageError: It crashed pdfium.
             WorkerBugError: The worker's own code failed.
         """
-        answer = self._ask(PageRequest(index, ctm, limits, fonts), index, limits)
+        answer = self._ask(request, request.index, request.limits)
         if not isinstance(answer, PageObjects):
             raise WorkerBugError(f"The worker answered {answer!r} to a page")
         return answer
+
+    def read_ahead(self, request: PageRequest) -> None:
+        """Starts the worker reading a page, while the caller reads another.
+
+        Its answer is kept for `read_page`, and any failure raised then. At
+        most one page is read ahead; asking for another reads none.
+        """
+        if (
+            self._ahead is not None
+            or request.index in self._early
+            or not self._closer.alive
+            or self._pages is None
+            or not 0 <= request.index < self._pages
+        ):
+            return
+        with contextlib.suppress(OSError):  # It died; receiving says how.
+            self._connection.send(request)
+        self._ahead = request
 
     def image_digests(self, index: int) -> list[str]:
         """A digest of each of a page's images (`PageReader.image_digests`).
@@ -381,11 +410,23 @@ class PdfiumDocument:
             # pdfminer found a page pdfium doesn't.
             logger.info("pdfium has no page %d in %s", page, self._source_name)
             raise UnreadablePdfError
-        if not self._closer.alive:
-            raise CrashedPageError(page)
-        with contextlib.suppress(OSError):  # It died; receiving says how.
-            self._connection.send(request)
-        answer: Answer = self._receive(page)
+        answer: Answer
+        if isinstance(request, PageRequest) and index in self._early:
+            answer = self._early.pop(index)
+        elif (
+            isinstance(request, PageRequest)
+            and self._ahead is not None
+            and self._ahead.index == index
+        ):
+            self._ahead = None
+            answer = self._receive(page)
+        else:
+            self._settle()
+            if not self._closer.alive:
+                raise CrashedPageError(page)
+            with contextlib.suppress(OSError):  # It died; receiving says how.
+                self._connection.send(request)
+            answer = self._receive(page)
         match answer:
             case Refused(refusal=Refusal.CROWDED):
                 raise CrowdedPageError(page, limits.chars if limits else 0)
@@ -399,6 +440,16 @@ class PdfiumDocument:
             case Failed(trace=trace):
                 raise WorkerBugError(trace)
         return answer
+
+    def _settle(self) -> None:
+        """Receives the answer to the page read ahead, if any, and keeps it.
+
+        Raises:
+            The errors of `_receive`, for the page read ahead.
+        """
+        if self._ahead is not None:
+            ahead, self._ahead = self._ahead, None
+            self._early[ahead.index] = self._receive(ahead.index + 1)
 
     def _receive(self, page: int | None) -> Any:
         """The worker's answer, once it comes.

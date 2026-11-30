@@ -43,7 +43,7 @@ from star_ground.bom_lib.pdf.content import OpaqueStreamError, content_bytes, de
 from star_ground.bom_lib.pdf.crypt import CryptDocument
 from star_ground.bom_lib.pdf.fonts import page_fonts
 from star_ground.bom_lib.pdf.pdfium_objects import Limits, Matrix
-from star_ground.bom_lib.pdf.pdfium_worker import PdfiumDocument
+from star_ground.bom_lib.pdf.pdfium_worker import PageRequest, PdfiumDocument
 
 logger = logging.getLogger(__name__)
 
@@ -218,21 +218,9 @@ class GuardedPage(Page):
                 budget.
             PdfminerException: pdfminer can't read the streams it draws.
         """
-        try:
-            ran = content_bytes(self.page_obj, MAX_PAGE_CONTENT_BYTES)
-        except StarGroundError:
-            raise
-        except Exception as e:
-            # pdfminer can't read the structure the page draws with.
-            raise PdfminerException(e) from e
-        if ran is None:
-            raise HeavyPageError(self.page_number)
-        read = self.pdf.pdfium.read_page(
-            self.page_number - 1,
-            _page_matrix(self.page_obj),
-            Limits(MAX_PAGE_CHARS, MAX_PAGE_LAYOUT_BYTES),
-            page_fonts(self.page_obj, self.pdf.rsrcmgr),
-        )
+        request = self._ready or self._request()
+        read = self.pdf.pdfium.read_page(request)
+        self._read_next()
         objects: dict[str, list[dict[str, Any]]] = {}
         number = self.page_number
         if read.chars:
@@ -310,6 +298,55 @@ class GuardedPage(Page):
                 for i in read.images
             ]
         return objects
+
+    # A page's request, made when the page before it was read (`_read_next`).
+    _ready: PageRequest | None = None
+
+    def _request(self) -> PageRequest:
+        """What pdfium's worker needs to read the page, once it's checked.
+
+        Raises:
+            HeavyPageError: Its drawing instructions pass
+                `MAX_PAGE_CONTENT_BYTES`.
+            HeavyStreamError: Its streams decode to more than the document's
+                budget.
+            UnreadablePdfError: An encrypted stream is damaged.
+            PdfminerException: pdfminer can't read the streams it draws.
+        """
+        try:
+            ran = content_bytes(self.page_obj, MAX_PAGE_CONTENT_BYTES)
+        except StarGroundError:
+            raise
+        except Exception as e:
+            # pdfminer can't read the structure the page draws with.
+            raise PdfminerException(e) from e
+        if ran is None:
+            raise HeavyPageError(self.page_number)
+        return PageRequest(
+            self.page_number - 1,
+            _page_matrix(self.page_obj),
+            Limits(MAX_PAGE_CHARS, MAX_PAGE_LAYOUT_BYTES),
+            page_fonts(self.page_obj, self.pdf.rsrcmgr),
+        )
+
+    def _read_next(self) -> None:
+        """Starts pdfium's worker reading the next page, while this one's read.
+
+        Every reader reads a document's pages in order, so the worker reads
+        the next while Star Ground reads this one. A next page that fails its
+        checks is left to fail when it's read itself.
+        """
+        pages = self.pdf.pages
+        if self.page_number >= len(pages):
+            return
+        following = pages[self.page_number]
+        if following._ready is not None or hasattr(following, "_objects"):
+            return
+        try:
+            following._ready = following._request()
+        except Exception:
+            return  # Raised again when it's read.
+        self.pdf.pdfium.read_ahead(following._ready)
 
     def _placed(self, attr: dict[str, Any]) -> dict[str, Any]:
         """An object placed on the page as pdfplumber's `process_object` places it.
@@ -418,12 +455,10 @@ class GuardedPDF(PDF):
 
     @property
     def pdfium(self) -> PdfiumDocument:
-        """The document open in pdfium's worker, opened when first asked for.
+        """The document in pdfium's worker, which opens it as pdfminer does.
 
-        Raises:
-            UnreadablePdfError: pdfium can't open it.
-            CrashedPageError: It crashed pdfium as it opened.
-            HeavyStreamError: pdfium took far too long to open it.
+        Whether pdfium could open it is known when a page is first read
+        (`PdfiumDocument.pages`).
         """
         if self._pdfium is None:
             self.stream.seek(0)
@@ -500,6 +535,8 @@ def open_pdf(source: str | bytes, source_name: str) -> Iterator[GuardedPDF]:
         logger.info("Couldn't open %s as a PDF: %s", source_name, e)
         raise UnreadablePdfError from e
     try:
+        # pdfium's worker opens the document while pdfminer lists its pages.
+        pdf.pdfium  # noqa: B018
         yield pdf
     finally:
         pdf.close()
