@@ -10,6 +10,7 @@ isolation tests replace the worker with one that crashes, stalls or fails.
 import io
 import os
 import signal
+import sys
 import time
 from collections.abc import Iterator
 from multiprocessing.connection import Connection
@@ -334,11 +335,13 @@ def test_the_worker_stops_with_its_document() -> None:
 
 
 def dying_on_opening(connection: Connection) -> None:
+    connection.recv()
     connection.recv_bytes()
     os.kill(os.getpid(), signal.SIGTERM)
 
 
 def dying_on_a_page(connection: Connection) -> None:
+    connection.recv()
     data = connection.recv_bytes()
     connection.send(pdfium_worker.Opened(len(pdfium.PdfDocument(data))))
     connection.recv()
@@ -346,6 +349,7 @@ def dying_on_a_page(connection: Connection) -> None:
 
 
 def killed_on_a_page(connection: Connection) -> None:
+    connection.recv()
     data = connection.recv_bytes()
     connection.send(pdfium_worker.Opened(len(pdfium.PdfDocument(data))))
     connection.recv()
@@ -353,11 +357,13 @@ def killed_on_a_page(connection: Connection) -> None:
 
 
 def stalling(connection: Connection) -> None:
+    connection.recv()
     connection.recv_bytes()
     time.sleep(60)
 
 
 def failing(connection: Connection) -> None:
+    connection.recv()
     data = connection.recv_bytes()
     connection.send(pdfium_worker.Opened(len(pdfium.PdfDocument(data))))
     connection.recv()
@@ -468,3 +474,36 @@ def test_refusals_reach_the_builder_as_before(tmp_path: Path) -> None:
     heavy.write_bytes(_page(b"0 0 1 1 re f " * 120_000))
     with pytest.raises(HeavyPageError):
         parse_pdf(str(heavy), "Heavy")
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="macOS doesn't limit memory")
+def test_a_worker_past_its_memory_is_refused_not_a_bug(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # 40,000 lines are well within the page's budget, but not a worker's
+    # address space this small: the page fails, as the builder's error.
+    monkeypatch.setattr(pdfium_worker, "MEMORY_BYTES", 160 << 20)
+    path = tmp_path / "hungry.pdf"
+    path.write_bytes(_page(b"0 0 m 1 1 l S " * 40_000))
+    with pytest.raises((HeavyPageError, CrashedPageError)):
+        parse_pdf(str(path), "Hungry")
+    (error,) = _reading(path.read_bytes()).stats.errors
+    assert error.kind == ErrorKind.UNREADABLE_PDF
+    assert error.bug is None
+
+
+def test_the_server_starts_a_worker_as_it_starts(mocker: Any) -> None:
+    warm = mocker.patch.object(pdfium_worker, "warm")
+    with TestClient(create_app(Settings())):
+        deadline = time.monotonic() + 10
+        while not warm.called and time.monotonic() < deadline:
+            time.sleep(0.01)
+    warm.assert_called_once_with()
+
+
+def test_warming_leaves_a_worker_ready() -> None:
+    pdfium_worker.warm()
+    started = pdfium_worker._STANDBY.take(pdfium_worker.serve)
+    assert started.process.is_alive()
+    started.connection.close()
+    started.process.join(5)

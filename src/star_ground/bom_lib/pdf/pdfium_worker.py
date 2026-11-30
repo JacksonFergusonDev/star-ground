@@ -20,7 +20,10 @@ bug in the worker's own code, which the reading records as a bug.
 import contextlib
 import logging
 import multiprocessing
+import pickle
+import resource
 import signal
+import sys
 import threading
 import traceback
 import weakref
@@ -58,6 +61,21 @@ logger = logging.getLogger(__name__)
 REQUEST_SECONDS = 60.0
 # How long a closed worker is given to exit before it's killed.
 _EXIT_SECONDS = 1.0
+# The most address space a worker may map, on Linux (`RLIMIT_AS`), so a
+# file pdfium reads past every other bound fails its page rather than the
+# instance. A worker starts at about 100 MiB (Python, pdfium, Pillow).
+# Reading the corpus's busiest pages (Tonepad Rebote 3 Delay, GuitarPCB
+# DumbleTone Deluxe) peaks at about 235 MiB, and a page of tiny shapes at
+# `guard.MAX_PAGE_CONTENT_BYTES` at about 300 MiB. Rendering a page for OCR
+# takes the most: a Five Cats insert's 16-megapixel render of a large photo
+# needs about 850 MiB (it fails at 768). Cloud Run gives an instance 2 GiB
+# for 4 requests at once; workers stay far below this bound in resident
+# memory, and if several near it at once the kernel's kill of one is told
+# as a heavy page (`death_error`). A worker past the bound fails its page:
+# Python's allocations raise MemoryError (`HeavyPageError`), pdfium's end
+# the worker (`CrashedPageError`). macOS doesn't enforce the limit, so it's
+# left unset there.
+MEMORY_BYTES = 1 << 30
 
 _CONTEXT = multiprocessing.get_context("forkserver")
 # The fork server imports pdfium and this module once, for every worker, and
@@ -177,8 +195,9 @@ def _answer(document: Any, reader: PageReader, request: Request) -> Answer:
 def serve(connection: Connection) -> None:
     """A worker's life: open the document it's sent, then answer requests.
 
-    The first message is the PDF's bytes; then each request is answered in
-    turn, until the parent sends None or goes away.
+    The first message is the most memory it may map (`MEMORY_BYTES`), the
+    second the PDF's bytes; then each request is answered in turn, until the
+    parent sends None or goes away.
 
     Args:
         connection: The worker's end of the pipe to its parent.
@@ -186,6 +205,9 @@ def serve(connection: Connection) -> None:
     import pypdfium2 as pdfium
 
     try:
+        memory = connection.recv()
+        if sys.platform == "linux":
+            resource.setrlimit(resource.RLIMIT_AS, (memory, memory))
         data = connection.recv_bytes()
     except EOFError:
         return  # A standby nobody took.
@@ -207,7 +229,12 @@ def serve(connection: Connection) -> None:
             answer = _answer(document, reader, request)
         except Exception:
             answer = Failed(traceback.format_exc())
-        connection.send(answer)
+        try:
+            data = pickle.dumps(answer, pickle.HIGHEST_PROTOCOL)
+        except MemoryError:
+            data = pickle.dumps(Refused(Refusal.HEAVY))
+        del answer
+        connection.send_bytes(data)
     document.close()
 
 
@@ -239,6 +266,12 @@ class _Standby:
         self._lock = threading.Lock()
         self._ready: _Started | None = None
 
+    def warm(self) -> None:
+        """Starts a worker for later, if none is waiting."""
+        with self._lock:
+            if self._ready is None:
+                self._ready = _start(serve)
+
     def take(self, target: Any) -> _Started:
         """A started worker running `target`, and another started for later."""
         with self._lock:
@@ -256,6 +289,16 @@ class _Standby:
 
 
 _STANDBY = _Standby()
+
+
+def warm() -> None:
+    """Starts the fork server and a worker, ready for the first document.
+
+    Starting the fork server takes about a third of a second, which the
+    first document read would otherwise wait for. A server calls this as it
+    starts; anything else starts them when it first reads a PDF.
+    """
+    _STANDBY.warm()
 
 
 def _stop(process: BaseProcess, connection: Connection) -> None:
@@ -310,6 +353,7 @@ class PdfiumDocument:
         self._connection = started.connection
         self._closer = weakref.finalize(self, _stop, self._process, self._connection)
         with contextlib.suppress(OSError):  # It died; receiving says how.
+            self._connection.send(MEMORY_BYTES)
             self._connection.send_bytes(data)
         self._pages: int | None = None
 
