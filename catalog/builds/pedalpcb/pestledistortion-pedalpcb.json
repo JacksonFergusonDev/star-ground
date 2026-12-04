@@ -1,13 +1,13 @@
 {
  "id": "pestledistortion-pedalpcb",
  "publisher": "pedalpcb",
- "title": "Pestle Distortion",
- "effects": ["distortion"],
+ "title": "Pestle Distor tion",
+ "effects": ["fuzz", "overdrive", "distortion"],
  "document": "https://docs.pedalpcb.com/project/PestleDistortion-PedalPCB.pdf",
  "page": "https://www.pedalpcb.com/product/pcb644/",
  "file_name": "PestleDistortion-PedalPCB.pdf",
  "sha256": "56730ae26d5003408ff3c2f1b25a0038837937c9b75bd98c63062f8f5e3339e4",
- "checked": "2026-11-14T16:29:53+00:00",
+ "checked": "2026-12-02T07:27:04+00:00",
  "read_by_ocr": false,
  "verified": false,
  "builds": [

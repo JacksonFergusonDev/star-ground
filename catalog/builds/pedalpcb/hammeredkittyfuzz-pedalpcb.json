@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb685/",
  "file_name": "HammeredKittyFuzz-PedalPCB.pdf",
  "sha256": "77711e632858304e8aeaa23de3d3f51d9ae7be0af12e9c65a467600bd48f6f91",
- "checked": "2026-11-19T19:44:54+00:00",
+ "checked": "2026-12-02T07:36:05+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
@@ -72,8 +72,8 @@
     {"ref": "IC2", "count": 1, "category": "ICs", "value": "RC4558", "location": {"page": 1, "x0": 37.0, "top": 660.23, "x1": 155.21, "bottom": 670.23}},
     {"ref": "IC3", "count": 1, "category": "ICs", "value": "RC4558", "location": {"page": 1, "x0": 37.0, "top": 669.68, "x1": 155.21, "bottom": 679.68}},
     {"ref": "OCTAVE", "count": 1, "category": "Switches", "value": "SPDT ON/ON", "location": {"page": 1, "x0": 37.0, "top": 688.57, "x1": 151.3, "bottom": 698.57}},
-    {"ref": "VOL", "count": 1, "category": "Potentiometers", "value": "A10K", "location": {"page": 1, "x0": 37.0, "top": 707.46, "x1": 142.98, "bottom": 717.46}},
-    {"ref": "FUZZ", "count": 1, "category": "Potentiometers", "value": "A10K", "location": {"page": 1, "x0": 37.0, "top": 726.35, "x1": 142.98, "bottom": 736.35}},
+    {"ref": "VOL", "count": 1, "category": "Potentiometers", "value": "A10K", "location": {"page": 1, "x0": 37.0, "top": 707.46, "x1": 142.99, "bottom": 717.46}},
+    {"ref": "FUZZ", "count": 1, "category": "Potentiometers", "value": "A10K", "location": {"page": 1, "x0": 37.0, "top": 726.35, "x1": 142.99, "bottom": 736.35}},
     {"ref": "TONE", "count": 1, "category": "Potentiometers", "value": "B250K", "location": {"page": 1, "x0": 37.0, "top": 716.9, "x1": 148.55, "bottom": 726.9}},
     {"ref": "TREBLE", "count": 1, "category": "Potentiometers", "value": "10K", "location": {"page": 1, "x0": 37.0, "top": 746.53, "x1": 136.32, "bottom": 756.53}}
    ]
