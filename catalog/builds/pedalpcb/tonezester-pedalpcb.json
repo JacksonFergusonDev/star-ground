@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb727/",
  "file_name": "ToneZester-PedalPCB.pdf",
  "sha256": "d3fe67c24e8765f0fc940dff1e75bfb71e47105750644b7920d3bdfc79937853",
- "checked": "2026-11-19T19:53:56+00:00",
+ "checked": "2026-12-02T07:45:10+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
@@ -18,7 +18,7 @@
     {"ref": "R2", "count": 1, "category": "Resistors", "value": "10k", "location": {"page": 1, "x0": 37.0, "top": 118.07, "x1": 139.87, "bottom": 130.07}},
     {"ref": "R10", "count": 1, "category": "Resistors", "value": "10k", "location": {"page": 1, "x0": 37.0, "top": 214.49, "x1": 139.87, "bottom": 226.49}},
     {"ref": "R3", "count": 1, "category": "Resistors", "value": "1M", "location": {"page": 1, "x0": 37.0, "top": 130.13, "x1": 135.19, "bottom": 142.13}},
-    {"ref": "R11", "count": 1, "category": "Resistors", "value": "1M", "location": {"page": 1, "x0": 37.0, "top": 226.54, "x1": 135.19, "bottom": 238.54}},
+    {"ref": "R11", "count": 1, "category": "Resistors", "value": "1M", "location": {"page": 1, "x0": 37.0, "top": 226.55, "x1": 135.19, "bottom": 238.55}},
     {"ref": "R4", "count": 1, "category": "Resistors", "value": "100k", "location": {"page": 1, "x0": 37.0, "top": 142.18, "x1": 146.55, "bottom": 154.18}},
     {"ref": "R5", "count": 1, "category": "Resistors", "value": "1k", "location": {"page": 1, "x0": 37.0, "top": 154.23, "x1": 133.2, "bottom": 166.23}},
     {"ref": "R12", "count": 1, "category": "Resistors", "value": "1k", "location": {"page": 1, "x0": 37.0, "top": 238.6, "x1": 133.2, "bottom": 250.6}},
@@ -50,7 +50,7 @@
     {"ref": "BOOST", "count": 1, "category": "Potentiometers", "value": "B25K", "location": {"page": 1, "x0": 37.0, "top": 551.96, "x1": 147.88, "bottom": 563.96}},
     {"ref": "TONE", "count": 1, "category": "Potentiometers", "value": "B5K", "location": {"page": 1, "x0": 37.0, "top": 564.01, "x1": 141.2, "bottom": 576.01}},
     {"ref": "BOOSTS", "count": 1, "category": "Switches", "value": "DPDT ON/OFF/ON", "location": {"page": 1, "x0": 37.0, "top": 588.11, "x1": 185.18, "bottom": 600.11}},
-    {"ref": "VOICE", "count": 1, "category": "Switches", "value": "SPDT ON/ON", "location": {"page": 1, "x0": 37.0, "top": 600.16, "x1": 157.85, "bottom": 612.16}},
+    {"ref": "VOICE", "count": 1, "category": "Switches", "value": "SPDT ON/ON", "location": {"page": 1, "x0": 37.0, "top": 600.17, "x1": 157.85, "bottom": 612.17}},
     {"ref": "CUT", "count": 1, "category": "Switches", "value": "SPDT ON/ON", "location": {"page": 1, "x0": 37.0, "top": 612.22, "x1": 157.85, "bottom": 624.22}}
    ]
   }

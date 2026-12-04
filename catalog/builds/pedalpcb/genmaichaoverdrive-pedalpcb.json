@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb643/",
  "file_name": "GenmaichaOverdrive-PedalPCB.pdf",
  "sha256": "2a1fb61e9b8745f73ab7c600b01ff3e6540dcdf54157452fb490ad85e5bf6dcb",
- "checked": "2026-11-19T19:35:17+00:00",
+ "checked": "2026-12-02T07:26:49+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
@@ -29,7 +29,7 @@
     {"ref": "R102", "count": 1, "category": "Resistors", "value": "100k", "location": {"page": 1, "x0": 37.0, "top": 296.89, "x1": 146.55, "bottom": 308.89}},
     {"ref": "R9", "count": 1, "category": "Resistors", "value": "2.2k", "location": {"page": 1, "x0": 37.0, "top": 224.84, "x1": 139.87, "bottom": 236.84}},
     {"ref": "R10", "count": 1, "category": "Resistors", "value": "10k", "location": {"page": 1, "x0": 37.0, "top": 239.25, "x1": 139.87, "bottom": 251.25}},
-    {"ref": "C1", "count": 1, "category": "Capacitors", "value": "22n", "location": {"page": 1, "x0": 37.0, "top": 354.53, "x1": 138.54, "bottom": 366.53}},
+    {"ref": "C1", "count": 1, "category": "Capacitors", "value": "22n", "location": {"page": 1, "x0": 37.0, "top": 354.54, "x1": 138.54, "bottom": 366.54}},
     {"ref": "C2", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 368.94, "x1": 145.22, "bottom": 380.94}},
     {"ref": "C4", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 397.77, "x1": 145.22, "bottom": 409.77}},
     {"ref": "C101", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 513.05, "x1": 145.22, "bottom": 525.05}},

@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb669/",
  "file_name": "Octaclave-PedalPCB.pdf",
  "sha256": "cf9785ce57305676d2b8d75bdb583fa78cad9213ddc4c84fda3e18dc2de709fa",
- "checked": "2026-11-14T16:35:42+00:00",
+ "checked": "2026-12-02T07:32:51+00:00",
  "read_by_ocr": false,
  "verified": false,
  "builds": [
@@ -26,7 +26,7 @@
     {"ref": "D100", "count": 1, "category": "Diodes", "value": "1N5817", "location": {"page": 1, "x0": 37.0, "top": 268.07, "x1": 160.56, "bottom": 280.07}},
     {"ref": "IC1", "count": 1, "category": "ICs", "value": "LM741", "location": {"page": 1, "x0": 37.0, "top": 296.89, "x1": 155.21, "bottom": 308.89}},
     {"ref": "T1", "count": 1, "category": "Transformers", "value": "42TM002", "location": {"page": 1, "x0": 37.0, "top": 325.71, "x1": 169.22, "bottom": 337.71}},
-    {"ref": "VOL", "count": 1, "category": "Potentiometers", "value": "A10K", "location": {"page": 1, "x0": 37.0, "top": 354.53, "x1": 147.88, "bottom": 366.53}},
+    {"ref": "VOL", "count": 1, "category": "Potentiometers", "value": "A10K", "location": {"page": 1, "x0": 37.0, "top": 354.54, "x1": 147.88, "bottom": 366.54}},
     {"ref": "TONE", "count": 1, "category": "Potentiometers", "value": "B250K", "location": {"page": 1, "x0": 37.0, "top": 368.94, "x1": 154.55, "bottom": 380.94}},
     {"ref": "GAIN", "count": 1, "category": "Potentiometers", "value": "B1M", "location": {"page": 1, "x0": 37.0, "top": 383.35, "x1": 143.2, "bottom": 395.35}}
    ]

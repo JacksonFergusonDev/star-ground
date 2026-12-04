@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb696/",
  "file_name": "CapsizePreamp-PedalPCB.pdf",
  "sha256": "b1b624ee7c96402bcd7b2d9f2007ce8b05a1171ed410aefd6c28445875b89594",
- "checked": "2026-11-14T16:41:38+00:00",
+ "checked": "2026-12-02T07:38:46+00:00",
  "read_by_ocr": false,
  "verified": false,
  "builds": [
@@ -31,7 +31,7 @@
     {"ref": "R8", "count": 1, "category": "Resistors", "value": "100", "location": {"page": 1, "x0": 37.0, "top": 172.9, "x1": 142.43, "bottom": 182.9}},
     {"ref": "R21", "count": 1, "category": "Resistors", "value": "100", "location": {"page": 1, "x0": 37.0, "top": 301.52, "x1": 142.43, "bottom": 311.52}},
     {"ref": "R101", "count": 1, "category": "Resistors", "value": "100", "location": {"page": 1, "x0": 37.0, "top": 331.2, "x1": 142.43, "bottom": 341.2}},
-    {"ref": "R11", "count": 1, "category": "Resistors", "value": "12k", "location": {"page": 1, "x0": 37.0, "top": 202.59, "x1": 136.32, "bottom": 212.59}},
+    {"ref": "R11", "count": 1, "category": "Resistors", "value": "12k", "location": {"page": 1, "x0": 37.0, "top": 202.58, "x1": 136.32, "bottom": 212.58}},
     {"ref": "R12", "count": 1, "category": "Resistors", "value": "1M", "location": {"page": 1, "x0": 37.0, "top": 212.48, "x1": 132.41, "bottom": 222.48}},
     {"ref": "R14", "count": 1, "category": "Resistors", "value": "22k", "location": {"page": 1, "x0": 37.0, "top": 232.27, "x1": 136.32, "bottom": 242.27}},
     {"ref": "R15", "count": 1, "category": "Resistors", "value": "4.7k", "location": {"page": 1, "x0": 37.0, "top": 242.16, "x1": 136.31, "bottom": 252.16}},
@@ -48,7 +48,7 @@
     {"ref": "C16", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 519.18, "x1": 140.77, "bottom": 529.18}},
     {"ref": "C3", "count": 1, "category": "Capacitors", "value": "3.3n", "location": {"page": 1, "x0": 37.0, "top": 390.56, "x1": 135.21, "bottom": 400.56}},
     {"ref": "C5", "count": 1, "category": "Capacitors", "value": "3.3n", "location": {"page": 1, "x0": 37.0, "top": 410.35, "x1": 135.21, "bottom": 420.35}},
-    {"ref": "C6", "count": 1, "category": "Capacitors", "value": "220n", "location": {"page": 1, "x0": 37.0, "top": 420.25, "x1": 140.77, "bottom": 430.25}},
+    {"ref": "C6", "count": 1, "category": "Capacitors", "value": "220n", "location": {"page": 1, "x0": 37.0, "top": 420.24, "x1": 140.77, "bottom": 430.24}},
     {"ref": "C12", "count": 1, "category": "Capacitors", "value": "220n", "location": {"page": 1, "x0": 37.0, "top": 479.61, "x1": 140.77, "bottom": 489.61}},
     {"ref": "C7", "count": 1, "category": "Capacitors", "value": "100u", "location": {"page": 1, "x0": 37.0, "top": 430.14, "x1": 140.77, "bottom": 440.14}},
     {"ref": "C100", "count": 1, "category": "Capacitors", "value": "100u", "location": {"page": 1, "x0": 37.0, "top": 568.65, "x1": 140.77, "bottom": 578.65}},
@@ -73,7 +73,7 @@
     {"ref": "GAIN", "count": 1, "category": "Potentiometers", "value": "A100K", "location": {"page": 1, "x0": 37.0, "top": 726.95, "x1": 148.55, "bottom": 736.95}},
     {"ref": "MASTER", "count": 1, "category": "Potentiometers", "value": "A100K", "location": {"page": 1, "x0": 37.0, "top": 736.84, "x1": 148.55, "bottom": 746.84}},
     {"ref": "TREBLE", "count": 1, "category": "Potentiometers", "value": "A100K", "location": {"page": 1, "x0": 37.0, "top": 746.73, "x1": 148.55, "bottom": 756.73}},
-    {"ref": "CAB", "count": 1, "category": "Potentiometers", "value": "B10K", "location": {"page": 1, "x0": 37.0, "top": 717.05, "x1": 142.98, "bottom": 727.05}}
+    {"ref": "CAB", "count": 1, "category": "Potentiometers", "value": "B10K", "location": {"page": 1, "x0": 37.0, "top": 717.05, "x1": 142.99, "bottom": 727.05}}
    ]
   }
  ],
