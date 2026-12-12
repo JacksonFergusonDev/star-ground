@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb587/",
  "file_name": "RegularFuzz-PedalPCB.pdf",
  "sha256": "6f8bd0f8e9728cb60152a0afa7f926db838fbdf406beff6aff0c1ea087275d0c",
- "checked": "2026-11-19T19:19:08+00:00",
+ "checked": "2026-12-02T07:13:58+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
@@ -29,7 +29,7 @@
     {"ref": "C6", "count": 1, "category": "Capacitors", "value": "220u", "location": {"page": 1, "x0": 37.0, "top": 282.48, "x1": 145.22, "bottom": 294.48}},
     {"ref": "C100", "count": 1, "category": "Capacitors", "value": "100u", "location": {"page": 1, "x0": 37.0, "top": 311.3, "x1": 145.22, "bottom": 323.3}},
     {"ref": "D1", "count": 1, "category": "Diodes", "value": "BAT46", "location": {"page": 1, "x0": 37.0, "top": 340.12, "x1": 154.31, "bottom": 352.12}},
-    {"ref": "D2", "count": 1, "category": "Diodes", "value": "BAT46", "location": {"page": 1, "x0": 37.0, "top": 354.53, "x1": 154.31, "bottom": 366.53}},
+    {"ref": "D2", "count": 1, "category": "Diodes", "value": "BAT46", "location": {"page": 1, "x0": 37.0, "top": 354.54, "x1": 154.31, "bottom": 366.54}},
     {"ref": "D100", "count": 1, "category": "Diodes", "value": "1N5817", "location": {"page": 1, "x0": 37.0, "top": 368.94, "x1": 160.56, "bottom": 380.94}},
     {"ref": "Q1", "count": 1, "category": "Transistors", "value": "ZTX618", "location": {"page": 1, "x0": 37.0, "top": 397.77, "x1": 161.2, "bottom": 409.77}},
     {"ref": "Q2", "count": 1, "category": "Transistors", "value": "ZTX649", "location": {"page": 1, "x0": 37.0, "top": 412.18, "x1": 161.2, "bottom": 424.18}},

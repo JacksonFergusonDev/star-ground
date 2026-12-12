@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb742/",
  "file_name": "BlueRidge-PedalPCB.pdf",
  "sha256": "a1e32ebba3e7c2fb8f25f198f96cebeb8a53b7d47cf9979ef541f41d1ca2d6df",
- "checked": "2026-11-14T16:51:51+00:00",
+ "checked": "2026-12-02T07:49:09+00:00",
  "read_by_ocr": false,
  "verified": false,
  "builds": [
@@ -30,7 +30,7 @@
     {"ref": "C1", "count": 1, "category": "Capacitors", "value": "1u", "location": {"page": 1, "x0": 37.0, "top": 344.81, "x1": 131.87, "bottom": 356.81}},
     {"ref": "C6", "count": 1, "category": "Capacitors", "value": "1u", "location": {"page": 1, "x0": 37.0, "top": 427.67, "x1": 131.87, "bottom": 439.67}},
     {"ref": "C2", "count": 1, "category": "Capacitors", "value": "220n", "location": {"page": 1, "x0": 37.0, "top": 361.38, "x1": 145.22, "bottom": 373.38}},
-    {"ref": "C5", "count": 1, "category": "Capacitors", "value": "220n", "location": {"page": 1, "x0": 37.0, "top": 411.09, "x1": 145.22, "bottom": 423.09}},
+    {"ref": "C5", "count": 1, "category": "Capacitors", "value": "220n", "location": {"page": 1, "x0": 37.0, "top": 411.1, "x1": 145.22, "bottom": 423.1}},
     {"ref": "C3", "count": 1, "category": "Capacitors", "value": "47p", "location": {"page": 1, "x0": 37.0, "top": 377.95, "x1": 138.54, "bottom": 389.95}},
     {"ref": "C4", "count": 1, "category": "Capacitors", "value": "150n", "location": {"page": 1, "x0": 37.0, "top": 394.52, "x1": 145.22, "bottom": 406.52}},
     {"ref": "C100", "count": 1, "category": "Capacitors", "value": "47u", "location": {"page": 1, "x0": 37.0, "top": 444.24, "x1": 138.54, "bottom": 456.24}},
