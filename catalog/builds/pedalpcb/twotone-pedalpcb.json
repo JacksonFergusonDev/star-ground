@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb622/",
  "file_name": "TwoTone-PedalPCB.pdf",
  "sha256": "26dbbba148e11e430845892e13361f176fbad9eeab53dd1aae9b68abcfcf4fc3",
- "checked": "2026-11-19T19:27:36+00:00",
+ "checked": "2026-12-02T07:22:12+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
@@ -31,7 +31,7 @@
     {"ref": "C3", "count": 1, "category": "Capacitors", "value": "15n", "location": {"page": 1, "x0": 37.0, "top": 282.48, "x1": 138.54, "bottom": 294.48}},
     {"ref": "C4", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 296.89, "x1": 145.22, "bottom": 308.89}},
     {"ref": "C6", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 325.71, "x1": 145.22, "bottom": 337.71}},
-    {"ref": "C8", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 354.53, "x1": 145.22, "bottom": 366.53}},
+    {"ref": "C8", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 354.54, "x1": 145.22, "bottom": 366.54}},
     {"ref": "C101", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 397.77, "x1": 145.22, "bottom": 409.77}},
     {"ref": "C100", "count": 1, "category": "Capacitors", "value": "120u", "location": {"page": 1, "x0": 37.0, "top": 383.35, "x1": 145.22, "bottom": 395.35}},
     {"ref": "C103", "count": 1, "category": "Capacitors", "value": "120u", "location": {"page": 1, "x0": 37.0, "top": 426.59, "x1": 145.22, "bottom": 438.59}},

@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb670/",
  "file_name": "SpeakerMotivator-PedalPCB.pdf",
  "sha256": "d5cfff55aa6a2ca2520d73ebca38a02aa4bc1df5502bdc7c7bfbddb81a89ca28",
- "checked": "2026-11-19T19:41:42+00:00",
+ "checked": "2026-12-02T07:33:08+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
@@ -28,7 +28,7 @@
     {"ref": "C101", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 282.48, "x1": 145.22, "bottom": 294.48}},
     {"ref": "D100", "count": 1, "category": "Diodes", "value": "1N5817", "location": {"page": 1, "x0": 37.0, "top": 311.3, "x1": 160.56, "bottom": 323.3}},
     {"ref": "Q1", "count": 1, "category": "Transistors", "value": "J201", "location": {"page": 1, "x0": 37.0, "top": 340.12, "x1": 144.54, "bottom": 352.12}},
-    {"ref": "Q2", "count": 1, "category": "Transistors", "value": "J201", "location": {"page": 1, "x0": 37.0, "top": 354.53, "x1": 144.54, "bottom": 366.53}},
+    {"ref": "Q2", "count": 1, "category": "Transistors", "value": "J201", "location": {"page": 1, "x0": 37.0, "top": 354.54, "x1": 144.54, "bottom": 366.54}},
     {"ref": "BIAS", "count": 1, "category": "Potentiometers", "value": "25K", "location": {"page": 1, "x0": 37.0, "top": 383.35, "x1": 139.87, "bottom": 395.35}},
     {"ref": "VOLUME", "count": 1, "category": "Potentiometers", "value": "A100K", "location": {"page": 1, "x0": 37.0, "top": 412.18, "x1": 154.55, "bottom": 424.18}},
     {"ref": "GAIN", "count": 1, "category": "Potentiometers", "value": "A500K", "location": {"page": 1, "x0": 37.0, "top": 426.59, "x1": 154.55, "bottom": 438.59}},

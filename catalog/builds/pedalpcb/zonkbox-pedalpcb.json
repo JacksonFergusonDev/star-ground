@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/zonkbox/",
  "file_name": "Zonkbox-PedalPCB.pdf",
  "sha256": "3ad5e4d0aa938d126e565fb06bdc8b3b5e9cd244a30b40f7cc5cba27ea4bdd67",
- "checked": "2026-11-19T20:22:10+00:00",
+ "checked": "2026-12-02T08:11:49+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
@@ -17,11 +17,11 @@
     {"ref": "R1", "count": 1, "category": "Resistors", "value": "1M", "location": {"page": 1, "x0": 37.0, "top": 108.24, "x1": 135.19, "bottom": 120.24}},
     {"ref": "R2", "count": 1, "category": "Resistors", "value": "1M", "location": {"page": 1, "x0": 37.0, "top": 121.76, "x1": 135.19, "bottom": 133.76}},
     {"ref": "R3", "count": 1, "category": "Resistors", "value": "4.7k", "location": {"page": 1, "x0": 37.0, "top": 135.29, "x1": 139.87, "bottom": 147.29}},
-    {"ref": "R100", "count": 1, "category": "Resistors", "value": "4.7k", "location": {"page": 1, "x0": 37.0, "top": 257.04, "x1": 139.87, "bottom": 269.04}},
+    {"ref": "R100", "count": 1, "category": "Resistors", "value": "4.7k", "location": {"page": 1, "x0": 37.0, "top": 257.05, "x1": 139.87, "bottom": 269.05}},
     {"ref": "R4", "count": 1, "category": "Resistors", "value": "470k", "location": {"page": 1, "x0": 37.0, "top": 148.82, "x1": 146.55, "bottom": 160.82}},
     {"ref": "R5", "count": 1, "category": "Resistors", "value": "2.2k", "location": {"page": 1, "x0": 37.0, "top": 162.35, "x1": 139.87, "bottom": 174.35}},
     {"ref": "R6", "count": 1, "category": "Resistors", "value": "3.3k", "location": {"page": 1, "x0": 37.0, "top": 175.88, "x1": 139.87, "bottom": 187.88}},
-    {"ref": "R7", "count": 1, "category": "Resistors", "value": "3.3k", "location": {"page": 1, "x0": 37.0, "top": 189.4, "x1": 139.87, "bottom": 201.4}},
+    {"ref": "R7", "count": 1, "category": "Resistors", "value": "3.3k", "location": {"page": 1, "x0": 37.0, "top": 189.41, "x1": 139.87, "bottom": 201.41}},
     {"ref": "R8", "count": 1, "category": "Resistors", "value": "15k", "location": {"page": 1, "x0": 37.0, "top": 202.93, "x1": 139.87, "bottom": 214.93}},
     {"ref": "R9", "count": 1, "category": "Resistors", "value": "10k", "location": {"page": 1, "x0": 37.0, "top": 216.46, "x1": 139.87, "bottom": 228.46}},
     {"ref": "R10", "count": 1, "category": "Resistors", "value": "56k", "location": {"page": 1, "x0": 37.0, "top": 229.99, "x1": 139.87, "bottom": 241.99}},
@@ -36,7 +36,7 @@
     {"ref": "Q1", "count": 1, "category": "Transistors", "value": "A02650", "location": {"page": 1, "x0": 37.0, "top": 405.85, "x1": 159.89, "bottom": 417.85}},
     {"ref": "Q2", "count": 1, "category": "Transistors", "value": "OC75", "location": {"page": 1, "x0": 37.0, "top": 419.38, "x1": 149.87, "bottom": 431.38}},
     {"ref": "Q3", "count": 1, "category": "Transistors", "value": "OC44", "location": {"page": 1, "x0": 37.0, "top": 432.91, "x1": 149.87, "bottom": 444.91}},
-    {"ref": "IC100", "count": 1, "category": "ICs", "value": "TC1044SCPA", "location": {"page": 1, "x0": 37.0, "top": 459.96, "x1": 193.0, "bottom": 471.96}},
+    {"ref": "IC100", "count": 1, "category": "ICs", "value": "TC1044SCPA", "location": {"page": 1, "x0": 37.0, "top": 459.97, "x1": 193.0, "bottom": 471.97}},
     {"ref": "SWELL", "count": 1, "category": "Potentiometers", "value": "A500K", "location": {"page": 1, "x0": 37.0, "top": 487.02, "x1": 154.55, "bottom": 499.02}},
     {"ref": "FUZZ", "count": 1, "category": "Potentiometers", "value": "A50K", "location": {"page": 1, "x0": 37.0, "top": 500.55, "x1": 147.88, "bottom": 512.55}}
    ]
