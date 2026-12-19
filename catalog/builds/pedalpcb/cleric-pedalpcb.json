@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb547/",
  "file_name": "Cleric-PedalPCB.pdf",
  "sha256": "26094fc4efc5e3539ba351fa0987dae205f979d4944355519f1cf52a392d15fc",
- "checked": "2026-11-19T19:07:16+00:00",
+ "checked": "2026-12-02T07:03:53+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
@@ -31,7 +31,7 @@
     {"ref": "R100", "count": 1, "category": "Resistors", "value": "470", "location": {"page": 1, "x0": 37.0, "top": 311.3, "x1": 147.21, "bottom": 323.3}},
     {"ref": "R101", "count": 1, "category": "Resistors", "value": "220k", "location": {"page": 1, "x0": 37.0, "top": 325.71, "x1": 146.55, "bottom": 337.71}},
     {"ref": "R102", "count": 1, "category": "Resistors", "value": "220k", "location": {"page": 1, "x0": 37.0, "top": 340.12, "x1": 146.55, "bottom": 352.12}},
-    {"ref": "CLR", "count": 1, "category": "Resistors", "value": "4.7k", "location": {"page": 1, "x0": 37.0, "top": 354.53, "x1": 139.87, "bottom": 366.53}},
+    {"ref": "CLR", "count": 1, "category": "Resistors", "value": "4.7k", "location": {"page": 1, "x0": 37.0, "top": 354.54, "x1": 139.87, "bottom": 366.54}},
     {"ref": "C1", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 383.35, "x1": 145.22, "bottom": 395.35}},
     {"ref": "C9", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 498.64, "x1": 145.22, "bottom": 510.64}},
     {"ref": "C101", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 556.28, "x1": 145.22, "bottom": 568.28}},
