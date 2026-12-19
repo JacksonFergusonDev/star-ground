@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb616/",
  "file_name": "CandidDrive-PedalPCB.pdf",
  "sha256": "00cc4989c869d57ad4cfd57ba91b89b093579eb9710f1336eeac9ff7afb872ce",
- "checked": "2026-11-19T19:25:49+00:00",
+ "checked": "2026-12-02T07:20:30+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
@@ -46,7 +46,7 @@
     {"ref": "C9", "count": 1, "category": "Capacitors", "value": "2.2n", "location": {"page": 1, "x0": 37.0, "top": 451.25, "x1": 138.54, "bottom": 463.25}},
     {"ref": "C13", "count": 1, "category": "Capacitors", "value": "4.7u", "location": {"page": 1, "x0": 37.0, "top": 502.24, "x1": 138.54, "bottom": 514.24}},
     {"ref": "C100", "count": 1, "category": "Capacitors", "value": "100u", "location": {"page": 1, "x0": 37.0, "top": 514.99, "x1": 145.22, "bottom": 526.99}},
-    {"ref": "C101", "count": 1, "category": "Capacitors", "value": "47u", "location": {"page": 1, "x0": 37.0, "top": 527.74, "x1": 138.54, "bottom": 539.74}},
+    {"ref": "C101", "count": 1, "category": "Capacitors", "value": "47u", "location": {"page": 1, "x0": 37.0, "top": 527.73, "x1": 138.54, "bottom": 539.73}},
     {"ref": "D1", "count": 1, "category": "Diodes", "value": "1N4148", "location": {"page": 1, "x0": 37.0, "top": 553.23, "x1": 160.56, "bottom": 565.23}},
     {"ref": "D2", "count": 1, "category": "Diodes", "value": "1N4148", "location": {"page": 1, "x0": 37.0, "top": 565.98, "x1": 160.56, "bottom": 577.98}},
     {"ref": "D3", "count": 1, "category": "Diodes", "value": "1N4148", "location": {"page": 1, "x0": 37.0, "top": 578.73, "x1": 160.56, "bottom": 590.73}},

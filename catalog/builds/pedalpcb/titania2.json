@@ -1,13 +1,13 @@
 {
  "id": "titania2",
  "publisher": "pedalpcb",
- "title": "Titania\u00b2",
+ "title": "T itania\u00b2",
  "effects": ["fuzz"],
  "document": "https://docs.pedalpcb.com/project/Titania2.pdf",
  "page": "https://www.pedalpcb.com/product/titania2/",
  "file_name": "Titania2.pdf",
  "sha256": "5e37df0de3efc051fd0365f1f2f2408354adb9a1040fe3f99ef11e219bb786af",
- "checked": "2026-11-19T20:11:11+00:00",
+ "checked": "2026-12-02T08:03:15+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [

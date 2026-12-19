@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb726/",
  "file_name": "Slammer-PedalPCB.pdf",
  "sha256": "6d98cc0177ad9577bb719320e9732fa073a0737284ab176ede73b6ed33f5eb63",
- "checked": "2026-11-19T19:53:44+00:00",
+ "checked": "2026-12-02T07:45:00+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
@@ -24,9 +24,9 @@
     {"ref": "CLR", "count": 1, "category": "Resistors", "value": "4.7k", "location": {"page": 1, "x0": 37.0, "top": 333.21, "x1": 139.87, "bottom": 345.21}},
     {"ref": "R5", "count": 1, "category": "Resistors", "value": "750k", "location": {"page": 1, "x0": 37.0, "top": 160.86, "x1": 146.55, "bottom": 172.86}},
     {"ref": "R6", "count": 1, "category": "Resistors", "value": "2.2k", "location": {"page": 1, "x0": 37.0, "top": 174.12, "x1": 139.87, "bottom": 186.12}},
-    {"ref": "R7", "count": 1, "category": "Resistors", "value": "8.2k", "location": {"page": 1, "x0": 37.0, "top": 187.38, "x1": 139.87, "bottom": 199.38}},
+    {"ref": "R7", "count": 1, "category": "Resistors", "value": "8.2k", "location": {"page": 1, "x0": 37.0, "top": 187.37, "x1": 139.87, "bottom": 199.37}},
     {"ref": "R9", "count": 1, "category": "Resistors", "value": "470k", "location": {"page": 1, "x0": 37.0, "top": 213.89, "x1": 146.55, "bottom": 225.89}},
-    {"ref": "R11", "count": 1, "category": "Resistors", "value": "3.3k", "location": {"page": 1, "x0": 37.0, "top": 240.4, "x1": 139.87, "bottom": 252.4}},
+    {"ref": "R11", "count": 1, "category": "Resistors", "value": "3.3k", "location": {"page": 1, "x0": 37.0, "top": 240.41, "x1": 139.87, "bottom": 252.41}},
     {"ref": "R12", "count": 1, "category": "Resistors", "value": "56k", "location": {"page": 1, "x0": 37.0, "top": 253.66, "x1": 139.87, "bottom": 265.66}},
     {"ref": "R13", "count": 1, "category": "Resistors", "value": "20k", "location": {"page": 1, "x0": 37.0, "top": 266.92, "x1": 139.87, "bottom": 278.92}},
     {"ref": "R100", "count": 1, "category": "Resistors", "value": "100", "location": {"page": 1, "x0": 37.0, "top": 293.44, "x1": 147.21, "bottom": 305.44}},
@@ -40,7 +40,7 @@
     {"ref": "C9", "count": 1, "category": "Capacitors", "value": "10u", "location": {"page": 1, "x0": 37.0, "top": 465.78, "x1": 138.54, "bottom": 477.78}},
     {"ref": "C6", "count": 1, "category": "Capacitors", "value": "47n", "location": {"page": 1, "x0": 37.0, "top": 426.01, "x1": 138.54, "bottom": 438.01}},
     {"ref": "C7", "count": 1, "category": "Capacitors", "value": "4.7u", "location": {"page": 1, "x0": 37.0, "top": 439.27, "x1": 138.54, "bottom": 451.27}},
-    {"ref": "C8", "count": 1, "category": "Capacitors", "value": "47p", "location": {"page": 1, "x0": 37.0, "top": 452.52, "x1": 138.54, "bottom": 464.52}},
+    {"ref": "C8", "count": 1, "category": "Capacitors", "value": "47p", "location": {"page": 1, "x0": 37.0, "top": 452.53, "x1": 138.54, "bottom": 464.53}},
     {"ref": "C100", "count": 1, "category": "Capacitors", "value": "100u", "location": {"page": 1, "x0": 37.0, "top": 479.04, "x1": 145.22, "bottom": 491.04}},
     {"ref": "C101", "count": 1, "category": "Capacitors", "value": "1u", "location": {"page": 1, "x0": 37.0, "top": 492.3, "x1": 131.87, "bottom": 504.3}},
     {"ref": "D1", "count": 1, "category": "Diodes", "value": "1N270", "location": {"page": 1, "x0": 37.0, "top": 518.81, "x1": 153.88, "bottom": 530.81}},
@@ -86,6 +86,6 @@
   "C1": [{"page": 0, "x0": 163.93, "top": 508.15, "x1": 178.33, "bottom": 520.75}],
   "R1": [{"page": 0, "x0": 229.09, "top": 508.87, "x1": 241.33, "bottom": 520.03}, {"page": 2, "x0": 67.69, "top": 260.58, "x1": 72.73, "bottom": 266.7}],
   "CLR": [{"page": 0, "x0": 362.65, "top": 508.87, "x1": 381.73, "bottom": 520.03}, {"page": 2, "x0": 57.96, "top": 384.42, "x1": 69.12, "bottom": 391.26}],
-  "R5": [{"page": 0, "x0": 296.05, "top": 517.14, "x1": 311.17, "bottom": 529.03}, {"page": 2, "x0": 208.08, "top": 317.82, "x1": 216.72, "bottom": 323.94}]
+  "R5": [{"page": 0, "x0": 296.05, "top": 517.15, "x1": 311.17, "bottom": 529.03}, {"page": 2, "x0": 208.08, "top": 317.82, "x1": 216.72, "bottom": 323.94}]
  }
 }

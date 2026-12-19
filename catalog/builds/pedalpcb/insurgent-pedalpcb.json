@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb531/",
  "file_name": "Insurgent-PedalPCB.pdf",
  "sha256": "8e31ed1887c379b9f5b79a46fb95ac3f5a0f401c3c7428359cbc9020d3bef896",
- "checked": "2026-11-19T19:01:35+00:00",
+ "checked": "2026-12-02T07:00:29+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
@@ -30,7 +30,7 @@
     {"ref": "C2", "count": 1, "category": "Capacitors", "value": "33p", "location": {"page": 1, "x0": 37.0, "top": 253.66, "x1": 138.54, "bottom": 265.66}},
     {"ref": "C4", "count": 1, "category": "Capacitors", "value": "33p", "location": {"page": 1, "x0": 37.0, "top": 282.48, "x1": 138.54, "bottom": 294.48}},
     {"ref": "C6", "count": 1, "category": "Capacitors", "value": "33p", "location": {"page": 1, "x0": 37.0, "top": 311.3, "x1": 138.54, "bottom": 323.3}},
-    {"ref": "C100", "count": 1, "category": "Capacitors", "value": "100u", "location": {"page": 1, "x0": 37.0, "top": 354.53, "x1": 145.22, "bottom": 366.53}},
+    {"ref": "C100", "count": 1, "category": "Capacitors", "value": "100u", "location": {"page": 1, "x0": 37.0, "top": 354.54, "x1": 145.22, "bottom": 366.54}},
     {"ref": "D100", "count": 1, "category": "Diodes", "value": "1N5817", "location": {"page": 1, "x0": 37.0, "top": 383.35, "x1": 160.56, "bottom": 395.35}},
     {"ref": "IC1", "count": 1, "category": "ICs", "value": "CD4049UBE", "location": {"page": 1, "x0": 37.0, "top": 412.18, "x1": 187.23, "bottom": 424.18}},
     {"ref": "IC2", "count": 1, "category": "ICs", "value": "CD4093BE", "location": {"page": 1, "x0": 37.0, "top": 426.59, "x1": 178.56, "bottom": 438.59}},
