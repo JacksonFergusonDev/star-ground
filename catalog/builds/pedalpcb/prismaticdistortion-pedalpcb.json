@@ -1,13 +1,13 @@
 {
  "id": "prismaticdistortion-pedalpcb",
  "publisher": "pedalpcb",
- "title": "Prismatic Distortion",
+ "title": "Prismatic Distor tion",
  "effects": ["distortion"],
  "document": "https://docs.pedalpcb.com/project/PrismaticDistortion-PedalPCB.pdf",
  "page": "https://www.pedalpcb.com/product/pcb657/",
  "file_name": "PrismaticDistortion-PedalPCB.pdf",
  "sha256": "3b0bc999fdfa9c0f41be1f09d20392fd9c1377050aaeacae7d6878c568a01cf4",
- "checked": "2026-11-19T19:39:35+00:00",
+ "checked": "2026-12-02T07:30:49+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
@@ -33,7 +33,7 @@
     {"ref": "R10", "count": 1, "category": "Resistors", "value": "5.6k", "location": {"page": 1, "x0": 37.0, "top": 218.18, "x1": 139.87, "bottom": 230.18}},
     {"ref": "R17", "count": 1, "category": "Resistors", "value": "5.6k", "location": {"page": 1, "x0": 37.0, "top": 305.0, "x1": 139.87, "bottom": 317.0}},
     {"ref": "R14", "count": 1, "category": "Resistors", "value": "100k", "location": {"page": 1, "x0": 37.0, "top": 267.79, "x1": 146.55, "bottom": 279.79}},
-    {"ref": "R20", "count": 1, "category": "Resistors", "value": "470", "location": {"page": 1, "x0": 37.0, "top": 342.21, "x1": 147.21, "bottom": 354.21}},
+    {"ref": "R20", "count": 1, "category": "Resistors", "value": "470", "location": {"page": 1, "x0": 37.0, "top": 342.22, "x1": 147.21, "bottom": 354.22}},
     {"ref": "R21", "count": 1, "category": "Resistors", "value": "1k", "location": {"page": 1, "x0": 37.0, "top": 354.62, "x1": 133.2, "bottom": 366.62}},
     {"ref": "CLR", "count": 1, "category": "Resistors", "value": "4.7k", "location": {"page": 1, "x0": 37.0, "top": 367.02, "x1": 139.87, "bottom": 379.02}},
     {"ref": "C1", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 391.83, "x1": 145.22, "bottom": 403.83}},
@@ -55,7 +55,7 @@
     {"ref": "D100", "count": 1, "category": "Diodes", "value": "1N5817", "location": {"page": 1, "x0": 37.0, "top": 602.69, "x1": 160.56, "bottom": 614.69}},
     {"ref": "Q1", "count": 1, "category": "Transistors", "value": "BC182", "location": {"page": 1, "x0": 37.0, "top": 627.49, "x1": 155.88, "bottom": 639.5}},
     {"ref": "IC1", "count": 1, "category": "ICs", "value": "MC1458P", "location": {"page": 1, "x0": 37.0, "top": 652.3, "x1": 171.89, "bottom": 664.3}},
-    {"ref": "IC2", "count": 1, "category": "ICs", "value": "LM741CN", "location": {"page": 1, "x0": 37.0, "top": 664.71, "x1": 172.55, "bottom": 676.71}},
+    {"ref": "IC2", "count": 1, "category": "ICs", "value": "LM741CN", "location": {"page": 1, "x0": 37.0, "top": 664.7, "x1": 172.55, "bottom": 676.7}},
     {"ref": "LEVEL", "count": 1, "category": "Potentiometers", "value": "A10K", "location": {"page": 1, "x0": 37.0, "top": 689.51, "x1": 147.88, "bottom": 701.51}},
     {"ref": "ATTACK", "count": 1, "category": "Potentiometers", "value": "A100K", "location": {"page": 1, "x0": 37.0, "top": 701.92, "x1": 154.55, "bottom": 713.92}}
    ]

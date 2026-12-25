@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb413/",
  "file_name": "Synopsis-PedalPCB.pdf",
  "sha256": "79f39f70397f759d2e7404debe2a66be90efe1089cac2e2d658538b6dc5ab625",
- "checked": "2026-11-06T18:10:03+00:00",
+ "checked": "2026-12-02T06:30:35+00:00",
  "read_by_ocr": false,
  "verified": false,
  "builds": [
@@ -26,7 +26,7 @@
     {"ref": "C1", "count": 1, "category": "Capacitors", "value": "560n", "location": {"page": 1, "x0": 37.0, "top": 253.66, "x1": 145.22, "bottom": 265.66}},
     {"ref": "C6", "count": 1, "category": "Capacitors", "value": "560n", "location": {"page": 1, "x0": 37.0, "top": 325.71, "x1": 145.22, "bottom": 337.71}},
     {"ref": "C2", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 268.07, "x1": 145.22, "bottom": 280.07}},
-    {"ref": "C101", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 354.53, "x1": 145.22, "bottom": 366.53}},
+    {"ref": "C101", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 354.54, "x1": 145.22, "bottom": 366.54}},
     {"ref": "C3", "count": 1, "category": "Capacitors", "value": "100p", "location": {"page": 1, "x0": 37.0, "top": 282.48, "x1": 145.22, "bottom": 294.48}},
     {"ref": "C4", "count": 1, "category": "Capacitors", "value": "6.8n", "location": {"page": 1, "x0": 37.0, "top": 296.89, "x1": 138.54, "bottom": 308.89}},
     {"ref": "C5", "count": 1, "category": "Capacitors", "value": "3.3n", "location": {"page": 1, "x0": 37.0, "top": 311.3, "x1": 138.54, "bottom": 323.3}},

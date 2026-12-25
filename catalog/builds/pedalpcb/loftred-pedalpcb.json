@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb560/",
  "file_name": "LoftRed-PedalPCB.pdf",
  "sha256": "ee85831ba2349f7bde9d97e4566328c85e2cd416b2764fe74d6c2f47dfe09054",
- "checked": "2026-11-19T19:11:17+00:00",
+ "checked": "2026-12-02T07:07:03+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
@@ -20,11 +20,11 @@
     {"ref": "R4", "count": 1, "category": "Resistors", "value": "47k", "location": {"page": 1, "x0": 37.0, "top": 148.82, "x1": 139.87, "bottom": 160.82}},
     {"ref": "R5", "count": 1, "category": "Resistors", "value": "100k", "location": {"page": 1, "x0": 37.0, "top": 162.35, "x1": 146.55, "bottom": 174.35}},
     {"ref": "R6", "count": 1, "category": "Resistors", "value": "1k", "location": {"page": 1, "x0": 37.0, "top": 175.88, "x1": 133.2, "bottom": 187.88}},
-    {"ref": "R8", "count": 1, "category": "Resistors", "value": "1.5k", "location": {"page": 1, "x0": 37.0, "top": 189.4, "x1": 139.87, "bottom": 201.4}},
+    {"ref": "R8", "count": 1, "category": "Resistors", "value": "1.5k", "location": {"page": 1, "x0": 37.0, "top": 189.41, "x1": 139.87, "bottom": 201.41}},
     {"ref": "CLR", "count": 1, "category": "Resistors", "value": "4.7k", "location": {"page": 1, "x0": 37.0, "top": 202.93, "x1": 139.87, "bottom": 214.93}},
     {"ref": "C1", "count": 1, "category": "Capacitors", "value": "6.8n", "location": {"page": 1, "x0": 37.0, "top": 229.99, "x1": 138.54, "bottom": 241.99}},
     {"ref": "C2", "count": 1, "category": "Capacitors", "value": "4.7u", "location": {"page": 1, "x0": 37.0, "top": 243.52, "x1": 138.54, "bottom": 255.52}},
-    {"ref": "C3", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 257.04, "x1": 145.22, "bottom": 269.04}},
+    {"ref": "C3", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 257.05, "x1": 145.22, "bottom": 269.05}},
     {"ref": "C5", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 284.1, "x1": 145.22, "bottom": 296.1}},
     {"ref": "C101", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 324.69, "x1": 145.22, "bottom": 336.69}},
     {"ref": "C4", "count": 1, "category": "Capacitors", "value": "15p", "location": {"page": 1, "x0": 37.0, "top": 270.57, "x1": 138.54, "bottom": 282.57}},
@@ -35,7 +35,7 @@
     {"ref": "Q2", "count": 1, "category": "Transistors", "value": "MPS3704", "location": {"page": 1, "x0": 37.0, "top": 392.32, "x1": 171.22, "bottom": 404.32}},
     {"ref": "TRIM", "count": 1, "category": "Potentiometers", "value": "20K", "location": {"page": 1, "x0": 37.0, "top": 419.38, "x1": 139.87, "bottom": 431.38}},
     {"ref": "LEVEL", "count": 1, "category": "Potentiometers", "value": "B100K", "location": {"page": 1, "x0": 37.0, "top": 446.44, "x1": 154.55, "bottom": 458.44}},
-    {"ref": "FUZZ", "count": 1, "category": "Potentiometers", "value": "B1M", "location": {"page": 1, "x0": 37.0, "top": 459.96, "x1": 143.2, "bottom": 471.96}}
+    {"ref": "FUZZ", "count": 1, "category": "Potentiometers", "value": "B1M", "location": {"page": 1, "x0": 37.0, "top": 459.97, "x1": 143.2, "bottom": 471.97}}
    ]
   }
  ],

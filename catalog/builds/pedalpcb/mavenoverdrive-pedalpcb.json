@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb639/",
  "file_name": "MavenOverdrive-PedalPCB.pdf",
  "sha256": "01c763bebe41f16ec7bd289d8faf4e55c7d3f65687938f4fa98ac0ccb1ec028f",
- "checked": "2026-11-19T19:34:41+00:00",
+ "checked": "2026-12-02T07:26:13+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
@@ -59,7 +59,7 @@
     {"ref": "C15", "count": 1, "category": "Capacitors", "value": "6.8n", "location": {"page": 1, "x0": 37.0, "top": 483.61, "x1": 135.21, "bottom": 493.61}},
     {"ref": "C18", "count": 1, "category": "Capacitors", "value": "18n", "location": {"page": 1, "x0": 37.0, "top": 512.85, "x1": 135.21, "bottom": 522.85}},
     {"ref": "C100", "count": 1, "category": "Capacitors", "value": "22u", "location": {"page": 1, "x0": 37.0, "top": 522.6, "x1": 135.21, "bottom": 532.6}},
-    {"ref": "C103", "count": 1, "category": "Capacitors", "value": "22u", "location": {"page": 1, "x0": 37.0, "top": 551.85, "x1": 135.21, "bottom": 561.85}},
+    {"ref": "C103", "count": 1, "category": "Capacitors", "value": "22u", "location": {"page": 1, "x0": 37.0, "top": 551.84, "x1": 135.21, "bottom": 561.84}},
     {"ref": "D1", "count": 1, "category": "Diodes", "value": "1N4148", "location": {"page": 1, "x0": 37.0, "top": 571.34, "x1": 153.55, "bottom": 581.34}},
     {"ref": "D2", "count": 1, "category": "Diodes", "value": "1N4148", "location": {"page": 1, "x0": 37.0, "top": 581.09, "x1": 153.55, "bottom": 591.09}},
     {"ref": "D5", "count": 1, "category": "Diodes", "value": "1N4148", "location": {"page": 1, "x0": 37.0, "top": 610.33, "x1": 153.55, "bottom": 620.33}},
@@ -74,7 +74,7 @@
     {"ref": "IC3", "count": 1, "category": "ICs", "value": "RC4558", "location": {"page": 1, "x0": 37.0, "top": 688.32, "x1": 155.21, "bottom": 698.32}},
     {"ref": "MODE", "count": 1, "category": "Switches", "value": "SPDT ON/ON", "location": {"page": 1, "x0": 37.0, "top": 707.81, "x1": 145.19, "bottom": 717.86}},
     {"ref": "VOL", "count": 1, "category": "Potentiometers", "value": "B100K", "location": {"page": 1, "x0": 37.0, "top": 727.31, "x1": 148.55, "bottom": 737.31}},
-    {"ref": "TONE", "count": 1, "category": "Potentiometers", "value": "B25K", "location": {"page": 1, "x0": 37.0, "top": 737.06, "x1": 142.98, "bottom": 747.06}},
+    {"ref": "TONE", "count": 1, "category": "Potentiometers", "value": "B25K", "location": {"page": 1, "x0": 37.0, "top": 737.06, "x1": 142.99, "bottom": 747.06}},
     {"ref": "GAIN", "count": 1, "category": "Potentiometers", "value": "C100K", "location": {"page": 1, "x0": 37.0, "top": 746.81, "x1": 149.1, "bottom": 756.81}}
    ]
   }
