@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb634/",
  "file_name": "Appetizer-PedalPCB.pdf",
  "sha256": "96f42d9434d74d7f5775dc76f2286c3fe6b7181ef4c3f533073a7ec4f16f61bd",
- "checked": "2026-11-19T19:30:47+00:00",
+ "checked": "2026-12-02T07:25:22+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
@@ -32,7 +32,7 @@
     {"ref": "C11", "count": 1, "category": "Capacitors", "value": "10n", "location": {"page": 1, "x0": 37.0, "top": 469.82, "x1": 138.54, "bottom": 481.82}},
     {"ref": "C2", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 340.12, "x1": 145.22, "bottom": 352.12}},
     {"ref": "C7", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 412.18, "x1": 145.22, "bottom": 424.18}},
-    {"ref": "C3", "count": 1, "category": "Capacitors", "value": "120p", "location": {"page": 1, "x0": 37.0, "top": 354.53, "x1": 145.22, "bottom": 366.53}},
+    {"ref": "C3", "count": 1, "category": "Capacitors", "value": "120p", "location": {"page": 1, "x0": 37.0, "top": 354.54, "x1": 145.22, "bottom": 366.54}},
     {"ref": "C4", "count": 1, "category": "Capacitors", "value": "68n", "location": {"page": 1, "x0": 37.0, "top": 368.94, "x1": 138.54, "bottom": 380.94}},
     {"ref": "C10", "count": 1, "category": "Capacitors", "value": "68n", "location": {"page": 1, "x0": 37.0, "top": 455.41, "x1": 138.54, "bottom": 467.41}},
     {"ref": "C5", "count": 1, "category": "Capacitors", "value": "220p", "location": {"page": 1, "x0": 37.0, "top": 383.35, "x1": 145.22, "bottom": 395.35}},

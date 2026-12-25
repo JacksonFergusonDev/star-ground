@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb655/",
  "file_name": "BeatleJuiceFuzz-PedalPCB.pdf",
  "sha256": "42cd1d523cad573d5f2c3fd67b11faf8d2d928eb8123b0ea3f7a9ed8c326d0a6",
- "checked": "2026-11-14T16:33:09+00:00",
+ "checked": "2026-12-02T07:30:13+00:00",
  "read_by_ocr": false,
  "verified": false,
  "builds": [
@@ -30,7 +30,7 @@
     {"ref": "R10", "count": 1, "category": "Resistors", "value": "1.2k", "location": {"page": 1, "x0": 37.0, "top": 239.25, "x1": 139.87, "bottom": 251.25}},
     {"ref": "R15", "count": 1, "category": "Resistors", "value": "120", "location": {"page": 1, "x0": 37.0, "top": 311.3, "x1": 147.21, "bottom": 323.3}},
     {"ref": "CLR", "count": 1, "category": "Resistors", "value": "4.7k", "location": {"page": 1, "x0": 37.0, "top": 325.71, "x1": 139.87, "bottom": 337.71}},
-    {"ref": "C1", "count": 1, "category": "Capacitors", "value": "2.2u", "location": {"page": 1, "x0": 37.0, "top": 354.53, "x1": 138.54, "bottom": 366.53}},
+    {"ref": "C1", "count": 1, "category": "Capacitors", "value": "2.2u", "location": {"page": 1, "x0": 37.0, "top": 354.54, "x1": 138.54, "bottom": 366.54}},
     {"ref": "C2", "count": 1, "category": "Capacitors", "value": "10u", "location": {"page": 1, "x0": 37.0, "top": 368.94, "x1": 138.54, "bottom": 380.94}},
     {"ref": "C3", "count": 1, "category": "Capacitors", "value": "10u", "location": {"page": 1, "x0": 37.0, "top": 383.35, "x1": 138.54, "bottom": 395.35}},
     {"ref": "C8", "count": 1, "category": "Capacitors", "value": "10u", "location": {"page": 1, "x0": 37.0, "top": 455.41, "x1": 138.54, "bottom": 467.41}},

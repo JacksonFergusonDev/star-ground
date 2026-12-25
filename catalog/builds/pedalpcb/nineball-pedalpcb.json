@@ -7,15 +7,15 @@
  "page": "https://www.pedalpcb.com/product/pcb711/",
  "file_name": "NineBall-PedalPCB.pdf",
  "sha256": "ad247cf76c4e4db1b815faa8589480ef1149c03e3f38f91887c309eb30393f21",
- "checked": "2026-11-19T19:50:21+00:00",
+ "checked": "2026-12-02T07:41:46+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
   {
    "name": null,
    "parts": [
-    {"ref": "R1", "count": 1, "category": "Resistors", "value": "2.2M", "location": {"page": 1, "x0": 37.0, "top": 103.87, "x1": 137.97, "bottom": 113.87}},
-    {"ref": "R2", "count": 1, "category": "Resistors", "value": "2.2M", "location": {"page": 1, "x0": 37.0, "top": 113.92, "x1": 137.97, "bottom": 123.92}},
+    {"ref": "R1", "count": 1, "category": "Resistors", "value": "2.2M", "location": {"page": 1, "x0": 37.0, "top": 103.87, "x1": 137.98, "bottom": 113.87}},
+    {"ref": "R2", "count": 1, "category": "Resistors", "value": "2.2M", "location": {"page": 1, "x0": 37.0, "top": 113.92, "x1": 137.98, "bottom": 123.92}},
     {"ref": "R3", "count": 1, "category": "Resistors", "value": "4.7k", "location": {"page": 1, "x0": 37.0, "top": 123.96, "x1": 136.31, "bottom": 133.96}},
     {"ref": "R5", "count": 1, "category": "Resistors", "value": "4.7k", "location": {"page": 1, "x0": 37.0, "top": 144.05, "x1": 136.31, "bottom": 154.05}},
     {"ref": "R6", "count": 1, "category": "Resistors", "value": "4.7k", "location": {"page": 1, "x0": 37.0, "top": 154.09, "x1": 136.31, "bottom": 164.09}},
@@ -26,7 +26,7 @@
     {"ref": "R8", "count": 1, "category": "Resistors", "value": "10k", "location": {"page": 1, "x0": 37.0, "top": 174.18, "x1": 136.32, "bottom": 184.18}},
     {"ref": "R17", "count": 1, "category": "Resistors", "value": "10k", "location": {"page": 1, "x0": 37.0, "top": 264.57, "x1": 136.32, "bottom": 274.57}},
     {"ref": "R18", "count": 1, "category": "Resistors", "value": "10k", "location": {"page": 1, "x0": 37.0, "top": 274.61, "x1": 136.32, "bottom": 284.61}},
-    {"ref": "R101", "count": 1, "category": "Resistors", "value": "10k", "location": {"page": 1, "x0": 37.0, "top": 334.88, "x1": 136.32, "bottom": 344.88}},
+    {"ref": "R101", "count": 1, "category": "Resistors", "value": "10k", "location": {"page": 1, "x0": 37.0, "top": 334.87, "x1": 136.32, "bottom": 344.87}},
     {"ref": "R102", "count": 1, "category": "Resistors", "value": "10k", "location": {"page": 1, "x0": 37.0, "top": 344.92, "x1": 136.32, "bottom": 354.92}},
     {"ref": "R9", "count": 1, "category": "Resistors", "value": "1k", "location": {"page": 1, "x0": 37.0, "top": 184.22, "x1": 130.75, "bottom": 194.22}},
     {"ref": "R10", "count": 1, "category": "Resistors", "value": "1k", "location": {"page": 1, "x0": 37.0, "top": 194.26, "x1": 130.75, "bottom": 204.26}},
@@ -68,13 +68,13 @@
     {"ref": "D3", "count": 1, "category": "Diodes", "value": "1N4148", "location": {"page": 1, "x0": 37.0, "top": 636.18, "x1": 153.55, "bottom": 646.18}},
     {"ref": "D4", "count": 1, "category": "Diodes", "value": "1N4148", "location": {"page": 1, "x0": 37.0, "top": 646.22, "x1": 153.55, "bottom": 656.22}},
     {"ref": "D100", "count": 1, "category": "Diodes", "value": "1N5817", "location": {"page": 1, "x0": 37.0, "top": 656.27, "x1": 153.55, "bottom": 666.27}},
-    {"ref": "IC1", "count": 1, "category": "ICs", "value": "TL072", "location": {"page": 1, "x0": 37.0, "top": 676.36, "x1": 146.88, "bottom": 686.36}},
+    {"ref": "IC1", "count": 1, "category": "ICs", "value": "TL072", "location": {"page": 1, "x0": 37.0, "top": 676.35, "x1": 146.88, "bottom": 686.35}},
     {"ref": "IC2", "count": 1, "category": "ICs", "value": "TL072", "location": {"page": 1, "x0": 37.0, "top": 686.4, "x1": 146.88, "bottom": 696.4}},
     {"ref": "IC3", "count": 1, "category": "ICs", "value": "MC33178", "location": {"page": 1, "x0": 37.0, "top": 696.44, "x1": 161.88, "bottom": 706.44}},
     {"ref": "VOLUME", "count": 1, "category": "Potentiometers", "value": "A100K", "location": {"page": 1, "x0": 37.0, "top": 716.53, "x1": 148.55, "bottom": 726.53}},
     {"ref": "GAIN", "count": 1, "category": "Potentiometers", "value": "A100K", "location": {"page": 1, "x0": 37.0, "top": 726.57, "x1": 148.55, "bottom": 736.57}},
-    {"ref": "TONE", "count": 1, "category": "Potentiometers", "value": "B10K", "location": {"page": 1, "x0": 37.0, "top": 736.62, "x1": 142.98, "bottom": 746.62}},
-    {"ref": "CONTOUR", "count": 1, "category": "Potentiometers", "value": "A10K", "location": {"page": 1, "x0": 37.0, "top": 746.66, "x1": 142.98, "bottom": 756.66}}
+    {"ref": "TONE", "count": 1, "category": "Potentiometers", "value": "B10K", "location": {"page": 1, "x0": 37.0, "top": 736.62, "x1": 142.99, "bottom": 746.62}},
+    {"ref": "CONTOUR", "count": 1, "category": "Potentiometers", "value": "A10K", "location": {"page": 1, "x0": 37.0, "top": 746.66, "x1": 142.99, "bottom": 756.66}}
    ]
   }
  ],

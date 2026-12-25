@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb401/",
  "file_name": "MisterFuzz-PedalPCB.pdf",
  "sha256": "75c73b2d129a2c7ad8cd598017a172bc3daa704d6d5f395c4fe844b6a055a8b0",
- "checked": "2026-11-19T18:25:34+00:00",
+ "checked": "2026-12-02T06:27:10+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
@@ -22,7 +22,7 @@
     {"ref": "R4", "count": 1, "category": "Resistors", "value": "22k", "location": {"page": 1, "x0": 37.0, "top": 148.82, "x1": 139.87, "bottom": 160.82}},
     {"ref": "R5", "count": 1, "category": "Resistors", "value": "2.2k", "location": {"page": 1, "x0": 37.0, "top": 162.35, "x1": 139.87, "bottom": 174.35}},
     {"ref": "R6", "count": 1, "category": "Resistors", "value": "470k", "location": {"page": 1, "x0": 37.0, "top": 175.88, "x1": 146.55, "bottom": 187.88}},
-    {"ref": "R7", "count": 1, "category": "Resistors", "value": "1.5k", "location": {"page": 1, "x0": 37.0, "top": 189.4, "x1": 139.87, "bottom": 201.4}},
+    {"ref": "R7", "count": 1, "category": "Resistors", "value": "1.5k", "location": {"page": 1, "x0": 37.0, "top": 189.41, "x1": 139.87, "bottom": 201.41}},
     {"ref": "R10", "count": 1, "category": "Resistors", "value": "56k", "location": {"page": 1, "x0": 37.0, "top": 229.99, "x1": 139.87, "bottom": 241.99}},
     {"ref": "R100", "count": 1, "category": "Resistors", "value": "4.7k", "location": {"page": 1, "x0": 37.0, "top": 243.52, "x1": 139.87, "bottom": 255.52}},
     {"ref": "C1", "count": 1, "category": "Capacitors", "value": "10n", "location": {"page": 1, "x0": 37.0, "top": 270.57, "x1": 138.54, "bottom": 282.57}},

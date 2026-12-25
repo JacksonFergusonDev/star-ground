@@ -1,13 +1,13 @@
 {
  "id": "henstooth-pedalpcb",
  "publisher": "pedalpcb",
- "title": "Hen's Tooth Distortion",
- "effects": ["distortion"],
+ "title": "Hen's Tooth Distor tion",
+ "effects": ["fuzz", "overdrive", "distortion"],
  "document": "https://docs.pedalpcb.com/project/HensTooth-PedalPCB.pdf",
  "page": "https://www.pedalpcb.com/product/pcb500/",
  "file_name": "HensTooth-PedalPCB.pdf",
  "sha256": "9e7e4633f6a79c7bd7ff1eec96b3d95ae9adbe7f2a74446d07a28e93aff8f32e",
- "checked": "2026-11-19T18:54:09+00:00",
+ "checked": "2026-12-02T06:53:17+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [

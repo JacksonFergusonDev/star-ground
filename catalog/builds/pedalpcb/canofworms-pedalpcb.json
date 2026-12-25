@@ -1,13 +1,13 @@
 {
  "id": "canofworms-pedalpcb",
  "publisher": "pedalpcb",
- "title": "Can of Worms Distortion",
- "effects": ["distortion"],
+ "title": "Can of Wor ms Distor tion",
+ "effects": ["overdrive", "distortion"],
  "document": "https://docs.pedalpcb.com/project/CanOfWorms-PedalPCB.pdf",
  "page": "https://www.pedalpcb.com/product/pcb686/",
  "file_name": "CanOfWorms-PedalPCB.pdf",
  "sha256": "ffb2010d76930d1e91d254d09b4a16e30b962704c00a0625499f903537018157",
- "checked": "2026-11-19T19:45:16+00:00",
+ "checked": "2026-12-02T07:36:29+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
