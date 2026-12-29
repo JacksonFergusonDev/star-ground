@@ -15,9 +15,11 @@ def main(argv: list[str] | None = None) -> int:
     """Brings the catalog up to date, and reports every outcome.
 
     Returns:
-        0, or 1 when a document or page failed or a site turned the job away,
-        so a scheduled run that needs a look shows as failed. A document that
-        failed on the last run too is listed but doesn't fail it again.
+        0, or 1 when a document or page failed or a site turned the job away
+        two runs in a row, so a scheduled run that needs a look shows as
+        failed. A document that failed on the last run too is listed but
+        doesn't fail it again, and a single night's block warns without
+        failing it.
     """
     parser = argparse.ArgumentParser(
         prog="python -m star_ground.catalog",
@@ -111,7 +113,14 @@ def main(argv: list[str] | None = None) -> int:
     trouble = any(
         e.outcome in (Outcome.FAILED, Outcome.BLOCKED) and not e.again for e in events
     )
-    return 1 if trouble or any(reporter.tally.page_failures.values()) else 0
+    page_trouble = any(
+        pages
+        for publisher, pages in reporter.tally.page_failures.items()
+        if not (
+            publisher in reporter.tally.tolerated_blocks and set(pages) == {"(run)"}
+        )
+    )
+    return 1 if trouble or page_trouble else 0
 
 
 if __name__ == "__main__":

@@ -33,7 +33,12 @@ from urllib.parse import (
 )
 from xml.etree import ElementTree
 
-from star_ground.catalog.client import RETRIES, GoneError, PoliteClient
+from star_ground.catalog.client import (
+    RETRIES,
+    BlockedError,
+    GoneError,
+    PoliteClient,
+)
 from star_ground.catalog.sources import DocumentPage, FileIndex, Source
 
 logger = logging.getLogger(__name__)
@@ -360,6 +365,12 @@ def _published_id(base: str, href: str, path: str, source: Source) -> str | None
     return urljoin(source.site, path.lstrip("/")) + f"?id={int(ids[0])}"
 
 
+_CHALLENGE_TITLE = re.compile(
+    r"one moment|just a moment|attention required|checking your browser",
+    re.IGNORECASE,
+)
+
+
 def _sitemap(client: PoliteClient, url: str, source: Source) -> ElementTree.Element:
     """A sitemap, asked for again when what comes back isn't XML.
 
@@ -375,16 +386,20 @@ def _sitemap(client: PoliteClient, url: str, source: Source) -> ElementTree.Elem
     try:
         return ElementTree.fromstring(content)
     except ElementTree.ParseError as error:
-        title = re.search(rb"<title[^>]*>([^<]*)", content, re.IGNORECASE)
+        match = re.search(rb"<title[^>]*>([^<]*)", content, re.IGNORECASE)
+        title = match[1].decode(errors="replace").strip() if match else None
         answered = (
-            f"a page titled {title[1].decode(errors='replace').strip()!r}"
-            if title
+            f"a page titled {title!r}"
+            if title is not None
             else f"something beginning {content[:80]!r}"
         )
-        raise ValueError(
+        message = (
             f"{url} didn't answer with a sitemap in {RETRIES + 1} tries, "
             f"but with {answered} ({error})"
-        ) from None
+        )
+        if title is not None and _CHALLENGE_TITLE.search(title):
+            raise BlockedError(message) from None
+        raise ValueError(message) from None
 
 
 def _when(lastmod: str) -> datetime | None:

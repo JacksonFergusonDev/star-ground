@@ -85,6 +85,7 @@ class Tally:
 
     events: list[Event] = field(default_factory=list)
     page_failures: dict[str, dict[str, str]] = field(default_factory=dict)
+    tolerated_blocks: set[str] = field(default_factory=set)
 
     def counts(self, publisher: str) -> Counter[Outcome]:
         """How many documents of a publisher ended each way."""
@@ -153,6 +154,17 @@ class Reporter(CliOutput):
     def page_failed(self, publisher: str, page: str, reason: str) -> None:
         """A listing page discovery couldn't read (logged as it happened)."""
         self.tally.page_failures.setdefault(publisher, {})[page] = reason
+
+    def run_blocked_once(self, publisher: str, reason: str) -> None:
+        """Records a first-night site block as a warning that won't fail the run."""
+        self.warning(
+            f"{reason} (first night blocked; will fail if blocked next run too)",
+            title=f"{publisher}: blocked",
+        )
+        self.tally.tolerated_blocks.add(publisher)
+        self.tally.page_failures.setdefault(publisher, {})["(run)"] = (
+            f"{reason} (first night blocked)"
+        )
 
     def outcome(self, event: Event) -> None:
         """One document's outcome, as it happens."""

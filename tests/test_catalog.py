@@ -637,7 +637,19 @@ def test_a_sitemap_that_never_comes_back_is_named_by_its_title() -> None:
         _Response(body=b"<html><head><title> Just a moment </title></head><body><p>")
     ] * (RETRIES + 1)
 
-    with pytest.raises(ValueError, match="a page titled 'Just a moment'"):
+    with pytest.raises(BlockedError, match="a page titled 'Just a moment'"):
+        discover(_client(web), SOURCES[Publisher.PEDALPCB])
+
+
+def test_a_sitemap_challenge_interstitial_is_reported_as_blocked() -> None:
+    web = _pedalpcb_web()
+    web._pages["https://www.pedalpcb.com/sitemap_index.xml"] = [
+        _Response(
+            body=b"<html><head><title>One moment, please...</title></head><body><p>"
+        )
+    ] * (RETRIES + 1)
+
+    with pytest.raises(BlockedError, match="a page titled 'One moment, please...'"):
         discover(_client(web), SOURCES[Publisher.PEDALPCB])
 
 
@@ -2072,3 +2084,47 @@ def test_every_committed_entry_reads_and_writes_back_unchanged(tmp_path: Path) -
         copy = tmp_path / path.name
         CatalogEntry.load(path).write(copy)
         assert copy.read_text() == path.read_text(), path.name
+
+
+def test_a_single_night_block_warns_then_two_in_a_row_fail(
+    tmp_path: Path, run: Any
+) -> None:
+    def blocked() -> _Web:
+        web = _pedalpcb_web()
+        web._pages["https://www.pedalpcb.com/robots.txt"] = [_Response(403)]
+        return web
+
+    first = run(blocked(), lambda upload: _reading())
+    state_path = tmp_path / "state" / "pedalpcb.json"
+    assert State.load(state_path).blocked is True
+    assert "pedalpcb" in first.tally.tolerated_blocks
+    assert "(run)" in first.tally.page_failures["pedalpcb"]
+
+    with pytest.raises(BlockedError):
+        run(blocked(), lambda upload: _reading())
+    assert State.load(state_path).blocked is True
+
+    recovered = run(_docs(_pedalpcb_web()), lambda upload: _reading())
+    assert State.load(state_path).blocked is False
+    assert "blocked" not in json.loads(state_path.read_text())
+    assert "pedalpcb" not in recovered.tally.tolerated_blocks
+
+
+def test_main_exits_zero_for_a_single_night_block_only(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from star_ground.catalog import __main__ as catalog_main
+
+    def blocked_web() -> _Web:
+        web = _pedalpcb_web()
+        web._pages["https://www.pedalpcb.com/robots.txt"] = [_Response(403)]
+        return web
+
+    monkeypatch.setattr(
+        catalog_main,
+        "PoliteClient",
+        lambda delay: _client(blocked_web()),
+    )
+
+    assert catalog_main.main(["--publisher", "pedalpcb", "--out", str(tmp_path)]) == 0
+    assert catalog_main.main(["--publisher", "pedalpcb", "--out", str(tmp_path)]) == 1

@@ -173,6 +173,7 @@ class State:
 
     pages: dict[str, PageState] = field(default_factory=dict)
     documents: dict[str, DocumentState] = field(default_factory=dict)
+    blocked: bool = False
 
     @classmethod
     def load(cls, path: Path) -> State:
@@ -199,6 +200,7 @@ class State:
                 url: DocumentState.from_json(document)
                 for url, document in raw["documents"].items()
             },
+            blocked=bool(raw.get("blocked", False)),
         )
 
     def save(self, path: Path) -> None:
@@ -207,12 +209,14 @@ class State:
         It's written whole or not at all: a run killed mid-write leaves the
         last state, which the next run can load.
         """
-        data = {
+        data: dict[str, Any] = {
             "pages": {url: asdict(page) for url, page in sorted(self.pages.items())},
             "documents": {
                 url: d.as_json() for url, d in sorted(self.documents.items())
             },
         }
+        if self.blocked:
+            data["blocked"] = True
         write_atomically(path, to_json(data, expand=2) + "\n")
 
 
@@ -459,7 +463,27 @@ class CatalogRun:
         self.overrides = Overrides.load(self.out / "effects.json")
 
     def run(self) -> None:
-        """Finds the publisher's documents, reads each, and removes the gone."""
+        """Finds the publisher's documents, reads each, and removes the gone.
+
+        A `BlockedError` stops this publisher's run and sets `state.blocked`.
+        If the previous run was not blocked, it warns and returns so a single
+        night's bot check doesn't fail the job; two in a row raises it.
+        """
+        was_blocked = self.state.blocked
+        try:
+            self._run()
+        except BlockedError as error:
+            self.state.blocked = True
+            self.state.save(self.state_path)
+            if was_blocked:
+                raise
+            self.reporter.run_blocked_once(self.publisher, str(error))
+            return
+        if was_blocked:
+            self.state.blocked = False
+            self.state.save(self.state_path)
+
+    def _run(self) -> None:
         publisher, reporter = self.publisher, self.reporter
         if self.source.documents_apart:
             # The documents are on another host than the pages, so each is read
