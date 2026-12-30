@@ -649,7 +649,7 @@ def test_a_sitemap_challenge_interstitial_is_reported_as_blocked() -> None:
         )
     ] * (RETRIES + 1)
 
-    with pytest.raises(BlockedError, match="a page titled 'One moment, please...'"):
+    with pytest.raises(BlockedError, match=r"a page titled 'One moment, please\.\.\.'"):
         discover(_client(web), SOURCES[Publisher.PEDALPCB])
 
 
