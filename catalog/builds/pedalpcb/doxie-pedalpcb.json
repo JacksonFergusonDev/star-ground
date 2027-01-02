@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb539/",
  "file_name": "Doxie-PedalPCB.pdf",
  "sha256": "8e75c737b879e3d3075d56afb96f46e40b69e0239cf6a8df79fe9f19757decfe",
- "checked": "2026-11-19T19:04:43+00:00",
+ "checked": "2026-12-02T07:02:31+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
@@ -22,7 +22,7 @@
     {"ref": "R15", "count": 1, "category": "Resistors", "value": "10k", "location": {"page": 1, "x0": 37.0, "top": 257.24, "x1": 136.32, "bottom": 267.24}},
     {"ref": "R18", "count": 1, "category": "Resistors", "value": "10k", "location": {"page": 1, "x0": 37.0, "top": 289.84, "x1": 136.32, "bottom": 299.84}},
     {"ref": "R3", "count": 1, "category": "Resistors", "value": "1M", "location": {"page": 1, "x0": 37.0, "top": 126.84, "x1": 132.41, "bottom": 136.84}},
-    {"ref": "R5", "count": 1, "category": "Resistors", "value": "100k", "location": {"page": 1, "x0": 37.0, "top": 148.58, "x1": 141.88, "bottom": 158.58}},
+    {"ref": "R5", "count": 1, "category": "Resistors", "value": "100k", "location": {"page": 1, "x0": 37.0, "top": 148.57, "x1": 141.88, "bottom": 158.57}},
     {"ref": "R6", "count": 1, "category": "Resistors", "value": "100k", "location": {"page": 1, "x0": 37.0, "top": 159.44, "x1": 141.88, "bottom": 169.44}},
     {"ref": "R8", "count": 1, "category": "Resistors", "value": "47k", "location": {"page": 1, "x0": 37.0, "top": 181.18, "x1": 136.32, "bottom": 191.18}},
     {"ref": "R13", "count": 1, "category": "Resistors", "value": "47k", "location": {"page": 1, "x0": 37.0, "top": 235.51, "x1": 136.32, "bottom": 245.51}},
@@ -40,8 +40,8 @@
     {"ref": "C11", "count": 1, "category": "Capacitors", "value": "100p", "location": {"page": 1, "x0": 37.0, "top": 441.98, "x1": 140.77, "bottom": 451.98}},
     {"ref": "C4", "count": 1, "category": "Capacitors", "value": "1u", "location": {"page": 1, "x0": 37.0, "top": 365.91, "x1": 129.64, "bottom": 375.91}},
     {"ref": "C5", "count": 1, "category": "Capacitors", "value": "1u", "location": {"page": 1, "x0": 37.0, "top": 376.78, "x1": 129.64, "bottom": 386.78}},
-    {"ref": "C9", "count": 1, "category": "Capacitors", "value": "1u", "location": {"page": 1, "x0": 37.0, "top": 420.25, "x1": 129.64, "bottom": 430.25}},
-    {"ref": "C12", "count": 1, "category": "Capacitors", "value": "1u", "location": {"page": 1, "x0": 37.0, "top": 452.85, "x1": 129.64, "bottom": 462.85}},
+    {"ref": "C9", "count": 1, "category": "Capacitors", "value": "1u", "location": {"page": 1, "x0": 37.0, "top": 420.24, "x1": 129.64, "bottom": 430.24}},
+    {"ref": "C12", "count": 1, "category": "Capacitors", "value": "1u", "location": {"page": 1, "x0": 37.0, "top": 452.84, "x1": 129.64, "bottom": 462.84}},
     {"ref": "C14", "count": 1, "category": "Capacitors", "value": "1u", "location": {"page": 1, "x0": 37.0, "top": 474.58, "x1": 129.64, "bottom": 484.58}},
     {"ref": "C15", "count": 1, "category": "Capacitors", "value": "1u", "location": {"page": 1, "x0": 37.0, "top": 485.45, "x1": 129.64, "bottom": 495.45}},
     {"ref": "C6", "count": 1, "category": "Capacitors", "value": "220n", "location": {"page": 1, "x0": 37.0, "top": 387.64, "x1": 140.77, "bottom": 397.64}},
@@ -68,9 +68,9 @@
     {"ref": "IC100", "count": 1, "category": "ICs", "value": "TC1044SCPA", "location": {"page": 1, "x0": 37.0, "top": 681.05, "x1": 180.59, "bottom": 691.05}},
     {"ref": "VOLUME", "count": 1, "category": "Potentiometers", "value": "A100K", "location": {"page": 1, "x0": 37.0, "top": 702.78, "x1": 148.55, "bottom": 712.78}},
     {"ref": "GAIN", "count": 1, "category": "Potentiometers", "value": "A100K", "location": {"page": 1, "x0": 37.0, "top": 713.65, "x1": 148.55, "bottom": 723.65}},
-    {"ref": "BASS", "count": 1, "category": "Potentiometers", "value": "A25K", "location": {"page": 1, "x0": 37.0, "top": 724.51, "x1": 142.98, "bottom": 734.51}},
-    {"ref": "MID", "count": 1, "category": "Potentiometers", "value": "A25K", "location": {"page": 1, "x0": 37.0, "top": 735.38, "x1": 142.98, "bottom": 745.38}},
-    {"ref": "TREBLE", "count": 1, "category": "Potentiometers", "value": "B25K", "location": {"page": 1, "x0": 37.0, "top": 746.25, "x1": 142.98, "bottom": 756.25}}
+    {"ref": "BASS", "count": 1, "category": "Potentiometers", "value": "A25K", "location": {"page": 1, "x0": 37.0, "top": 724.51, "x1": 142.99, "bottom": 734.51}},
+    {"ref": "MID", "count": 1, "category": "Potentiometers", "value": "A25K", "location": {"page": 1, "x0": 37.0, "top": 735.38, "x1": 142.99, "bottom": 745.38}},
+    {"ref": "TREBLE", "count": 1, "category": "Potentiometers", "value": "B25K", "location": {"page": 1, "x0": 37.0, "top": 746.25, "x1": 142.99, "bottom": 756.25}}
    ]
   }
  ],

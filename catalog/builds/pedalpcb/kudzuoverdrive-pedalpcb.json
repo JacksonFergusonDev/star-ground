@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb608/",
  "file_name": "KudzuOverdrive-PedalPCB.pdf",
  "sha256": "cd0acb3ad55f006861e63ed04871049d5f0d80c9a95c19529a1a72df428a6949",
- "checked": "2026-11-19T19:23:42+00:00",
+ "checked": "2026-12-02T07:18:23+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
@@ -31,7 +31,7 @@
     {"ref": "R8", "count": 1, "category": "Resistors", "value": "510k", "location": {"page": 1, "x0": 37.0, "top": 210.43, "x1": 146.55, "bottom": 222.43}},
     {"ref": "R10", "count": 1, "category": "Resistors", "value": "100", "location": {"page": 1, "x0": 37.0, "top": 239.25, "x1": 147.21, "bottom": 251.25}},
     {"ref": "R14", "count": 1, "category": "Resistors", "value": "220", "location": {"page": 1, "x0": 37.0, "top": 296.89, "x1": 147.21, "bottom": 308.89}},
-    {"ref": "CLR", "count": 1, "category": "Resistors", "value": "4.7k", "location": {"page": 1, "x0": 37.0, "top": 354.53, "x1": 139.87, "bottom": 366.53}},
+    {"ref": "CLR", "count": 1, "category": "Resistors", "value": "4.7k", "location": {"page": 1, "x0": 37.0, "top": 354.54, "x1": 139.87, "bottom": 366.54}},
     {"ref": "C1", "count": 1, "category": "Capacitors", "value": "22n", "location": {"page": 1, "x0": 37.0, "top": 383.35, "x1": 138.54, "bottom": 395.35}},
     {"ref": "C2", "count": 1, "category": "Capacitors", "value": "1u", "location": {"page": 1, "x0": 37.0, "top": 397.77, "x1": 131.87, "bottom": 409.77}},
     {"ref": "C7", "count": 1, "category": "Capacitors", "value": "1u", "location": {"page": 1, "x0": 37.0, "top": 469.82, "x1": 131.87, "bottom": 481.82}},

@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb741/",
  "file_name": "FistBump-PedalPCB.pdf",
  "sha256": "fac3ff3f02d2e5506ef7064c5aa0f66e92551c390bda33b8efd236c0a1e4d107",
- "checked": "2026-11-14T16:51:34+00:00",
+ "checked": "2026-12-02T07:48:54+00:00",
  "read_by_ocr": false,
  "verified": false,
  "builds": [
@@ -28,7 +28,7 @@
     {"ref": "C1", "count": 1, "category": "Capacitors", "value": "47n", "location": {"page": 1, "x0": 37.0, "top": 311.66, "x1": 138.54, "bottom": 323.66}},
     {"ref": "C2", "count": 1, "category": "Capacitors", "value": "1n", "location": {"page": 1, "x0": 37.0, "top": 328.24, "x1": 131.87, "bottom": 340.24}},
     {"ref": "C3", "count": 1, "category": "Capacitors", "value": "100u", "location": {"page": 1, "x0": 37.0, "top": 344.81, "x1": 145.22, "bottom": 356.81}},
-    {"ref": "C100", "count": 1, "category": "Capacitors", "value": "100u", "location": {"page": 1, "x0": 37.0, "top": 411.09, "x1": 145.22, "bottom": 423.09}},
+    {"ref": "C100", "count": 1, "category": "Capacitors", "value": "100u", "location": {"page": 1, "x0": 37.0, "top": 411.1, "x1": 145.22, "bottom": 423.1}},
     {"ref": "C4", "count": 1, "category": "Capacitors", "value": "10n", "location": {"page": 1, "x0": 37.0, "top": 361.38, "x1": 138.54, "bottom": 373.38}},
     {"ref": "C5", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 377.95, "x1": 145.22, "bottom": 389.95}},
     {"ref": "C101", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 427.67, "x1": 145.22, "bottom": 439.67}},

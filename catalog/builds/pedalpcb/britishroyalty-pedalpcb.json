@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb619/",
  "file_name": "BritishRoyalty-PedalPCB.pdf",
  "sha256": "b0125ceb31b01d49daee22ce8b7e710bf77ab03243ed886f04d7f66ab2ee5a91",
- "checked": "2026-11-19T19:26:44+00:00",
+ "checked": "2026-12-02T07:21:25+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
@@ -32,7 +32,7 @@
     {"ref": "C1", "count": 1, "category": "Capacitors", "value": "22n", "location": {"page": 1, "x0": 37.0, "top": 340.12, "x1": 138.54, "bottom": 352.12}},
     {"ref": "C3", "count": 1, "category": "Capacitors", "value": "22n", "location": {"page": 1, "x0": 37.0, "top": 368.94, "x1": 138.54, "bottom": 380.94}},
     {"ref": "C6", "count": 1, "category": "Capacitors", "value": "22n", "location": {"page": 1, "x0": 37.0, "top": 412.18, "x1": 138.54, "bottom": 424.18}},
-    {"ref": "C2", "count": 1, "category": "Capacitors", "value": "22u", "location": {"page": 1, "x0": 37.0, "top": 354.53, "x1": 138.54, "bottom": 366.53}},
+    {"ref": "C2", "count": 1, "category": "Capacitors", "value": "22u", "location": {"page": 1, "x0": 37.0, "top": 354.54, "x1": 138.54, "bottom": 366.54}},
     {"ref": "C8", "count": 1, "category": "Capacitors", "value": "22u", "location": {"page": 1, "x0": 37.0, "top": 441.0, "x1": 138.54, "bottom": 453.0}},
     {"ref": "C4", "count": 1, "category": "Capacitors", "value": "220p", "location": {"page": 1, "x0": 37.0, "top": 383.35, "x1": 145.22, "bottom": 395.35}},
     {"ref": "C5", "count": 1, "category": "Capacitors", "value": "220n", "location": {"page": 1, "x0": 37.0, "top": 397.77, "x1": 145.22, "bottom": 409.77}},

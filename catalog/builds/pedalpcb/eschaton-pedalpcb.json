@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb592/",
  "file_name": "Eschaton-PedalPCB.pdf",
  "sha256": "32c5bd9852cf223b501b43315fcb334d4710cf094cfd97a8a736f995c2762481",
- "checked": "2026-11-19T19:20:13+00:00",
+ "checked": "2026-12-02T07:14:51+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
@@ -15,8 +15,8 @@
    "name": null,
    "parts": [
     {"ref": "R1", "count": 1, "category": "Resistors", "value": "2.2M", "location": {"page": 1, "x0": 37.0, "top": 105.39, "x1": 141.87, "bottom": 117.39}},
-    {"ref": "R6", "count": 1, "category": "Resistors", "value": "2.2M", "location": {"page": 1, "x0": 37.0, "top": 163.53, "x1": 141.87, "bottom": 175.53}},
-    {"ref": "R7", "count": 1, "category": "Resistors", "value": "2.2M", "location": {"page": 1, "x0": 37.0, "top": 175.16, "x1": 141.87, "bottom": 187.16}},
+    {"ref": "R6", "count": 1, "category": "Resistors", "value": "2.2M", "location": {"page": 1, "x0": 37.0, "top": 163.54, "x1": 141.87, "bottom": 175.54}},
+    {"ref": "R7", "count": 1, "category": "Resistors", "value": "2.2M", "location": {"page": 1, "x0": 37.0, "top": 175.17, "x1": 141.87, "bottom": 187.17}},
     {"ref": "R2", "count": 1, "category": "Resistors", "value": "100k", "location": {"page": 1, "x0": 37.0, "top": 117.02, "x1": 146.55, "bottom": 129.02}},
     {"ref": "R8", "count": 1, "category": "Resistors", "value": "100k", "location": {"page": 1, "x0": 37.0, "top": 186.79, "x1": 146.55, "bottom": 198.79}},
     {"ref": "R9", "count": 1, "category": "Resistors", "value": "100k", "location": {"page": 1, "x0": 37.0, "top": 198.42, "x1": 146.55, "bottom": 210.42}},

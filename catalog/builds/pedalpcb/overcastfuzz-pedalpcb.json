@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb724/",
  "file_name": "OvercastFuzz-PedalPCB.pdf",
  "sha256": "b74bfde9126723c048c91a3577f19a8debd41bca3ec16532e3069b79771a6673",
- "checked": "2026-11-19T19:53:09+00:00",
+ "checked": "2026-12-02T07:44:25+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
@@ -24,7 +24,7 @@
     {"ref": "C2", "count": 1, "category": "Capacitors", "value": "20n", "location": {"page": 1, "x0": 37.0, "top": 213.89, "x1": 138.54, "bottom": 225.89}},
     {"ref": "C5", "count": 1, "category": "Capacitors", "value": "20n", "location": {"page": 1, "x0": 37.0, "top": 253.66, "x1": 138.54, "bottom": 265.66}},
     {"ref": "C3", "count": 1, "category": "Capacitors", "value": "220p", "location": {"page": 1, "x0": 37.0, "top": 227.15, "x1": 145.22, "bottom": 239.15}},
-    {"ref": "C4", "count": 1, "category": "Capacitors", "value": "22n", "location": {"page": 1, "x0": 37.0, "top": 240.4, "x1": 138.54, "bottom": 252.4}},
+    {"ref": "C4", "count": 1, "category": "Capacitors", "value": "22n", "location": {"page": 1, "x0": 37.0, "top": 240.41, "x1": 138.54, "bottom": 252.41}},
     {"ref": "C6", "count": 1, "category": "Capacitors", "value": "2.2n", "location": {"page": 1, "x0": 37.0, "top": 266.92, "x1": 138.54, "bottom": 278.92}},
     {"ref": "C100", "count": 1, "category": "Capacitors", "value": "100u", "location": {"page": 1, "x0": 37.0, "top": 280.18, "x1": 145.22, "bottom": 292.18}},
     {"ref": "D1", "count": 1, "category": "Diodes", "value": "1N4003", "location": {"page": 1, "x0": 37.0, "top": 306.69, "x1": 160.56, "bottom": 318.69}},
@@ -35,7 +35,7 @@
     {"ref": "CRUNCH", "count": 1, "category": "Switches", "value": "SPDT ON/ON", "location": {"page": 1, "x0": 37.0, "top": 399.5, "x1": 157.85, "bottom": 411.5}},
     {"ref": "BIAS", "count": 1, "category": "Potentiometers", "value": "B1M", "location": {"page": 1, "x0": 37.0, "top": 426.01, "x1": 143.2, "bottom": 438.01}},
     {"ref": "VOLUME", "count": 1, "category": "Potentiometers", "value": "B100K", "location": {"page": 1, "x0": 37.0, "top": 439.27, "x1": 154.55, "bottom": 451.27}},
-    {"ref": "SUSTAIN", "count": 1, "category": "Potentiometers", "value": "B10K", "location": {"page": 1, "x0": 37.0, "top": 452.52, "x1": 147.88, "bottom": 464.52}}
+    {"ref": "SUSTAIN", "count": 1, "category": "Potentiometers", "value": "B10K", "location": {"page": 1, "x0": 37.0, "top": 452.53, "x1": 147.88, "bottom": 464.53}}
    ]
   }
  ],

@@ -6,10 +6,10 @@
  "document": "https://guitarpcb.com/wp-content/uploads/2026/08/2026-NostalgiTone-Fuzz-God.pdf",
  "page": "https://guitarpcb.com/community/topic/pedal-building-guides-mandatory-reading/",
  "file_name": "2026-NostalgiTone-Fuzz-God.pdf",
- "sha256": "cd3107d726c1406d787e41dc65f88e176da3022bf1655f0472ed441e5e5c5ccb",
- "checked": "2026-11-19T18:13:30+00:00",
+ "sha256": "d75f9dd11517cb2061be5a48db45e900d4e14185c4884940c3b5c058387a08c4",
+ "checked": "2026-12-07T22:06:20+00:00",
  "read_by_ocr": false,
- "verified": true,
+ "verified": false,
  "builds": [
   {
    "name": "FUZZ GOD",
