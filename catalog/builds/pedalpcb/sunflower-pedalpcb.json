@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/sunflower/",
  "file_name": "Sunflower-PedalPCB.pdf",
  "sha256": "fb9abdc2852c40ade08eaa640914baf725441a01937321d48eb91754bf8f0606",
- "checked": "2026-11-19T20:07:14+00:00",
+ "checked": "2026-12-02T08:00:03+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
@@ -19,7 +19,7 @@
     {"ref": "R3", "count": 1, "category": "Resistors", "value": "1k", "location": {"page": 1, "x0": 37.0, "top": 135.29, "x1": 133.2, "bottom": 147.29}},
     {"ref": "R4", "count": 1, "category": "Resistors", "value": "470", "location": {"page": 1, "x0": 37.0, "top": 148.82, "x1": 147.21, "bottom": 160.82}},
     {"ref": "CLR", "count": 1, "category": "Resistors", "value": "4.7k", "location": {"page": 1, "x0": 37.0, "top": 162.35, "x1": 139.87, "bottom": 174.35}},
-    {"ref": "C1", "count": 1, "category": "Capacitors", "value": "1u", "location": {"page": 1, "x0": 37.0, "top": 189.4, "x1": 131.87, "bottom": 201.4}},
+    {"ref": "C1", "count": 1, "category": "Capacitors", "value": "1u", "location": {"page": 1, "x0": 37.0, "top": 189.41, "x1": 131.87, "bottom": 201.41}},
     {"ref": "C2", "count": 1, "category": "Capacitors", "value": "22u", "location": {"page": 1, "x0": 37.0, "top": 202.93, "x1": 138.54, "bottom": 214.93}},
     {"ref": "C3", "count": 1, "category": "Capacitors", "value": "10n", "location": {"page": 1, "x0": 37.0, "top": 216.46, "x1": 138.54, "bottom": 228.46}},
     {"ref": "C100", "count": 1, "category": "Capacitors", "value": "10u", "location": {"page": 1, "x0": 37.0, "top": 229.99, "x1": 138.54, "bottom": 241.99}},

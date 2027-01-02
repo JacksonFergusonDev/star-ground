@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb529/",
  "file_name": "KlicheMiniSE-PedalPCB.pdf",
  "sha256": "65a1d8deca962d54aadcb7591de1c120f0137034ac06961fd8bdafa2861d9425",
- "checked": "2026-11-19T19:00:48+00:00",
+ "checked": "2026-12-02T06:59:45+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
@@ -78,8 +78,8 @@
     {"ref": "IC2", "count": 1, "category": "ICs", "value": "TL072", "location": {"page": 2, "x0": 37.0, "top": 328.57, "x1": 146.88, "bottom": 338.57}},
     {"ref": "IC100", "count": 1, "category": "ICs", "value": "TC1044SCPA", "location": {"page": 2, "x0": 37.0, "top": 341.53, "x1": 180.59, "bottom": 351.53}},
     {"ref": "GAIN", "count": 1, "category": "Potentiometers", "value": "B100K DUAL", "location": {"page": 2, "x0": 37.0, "top": 367.45, "x1": 178.0, "bottom": 377.45}},
-    {"ref": "TREBLE", "count": 1, "category": "Potentiometers", "value": "B10K", "location": {"page": 2, "x0": 37.0, "top": 380.41, "x1": 142.98, "bottom": 390.41}},
-    {"ref": "OUTPUT", "count": 1, "category": "Potentiometers", "value": "B10K", "location": {"page": 2, "x0": 37.0, "top": 393.37, "x1": 142.98, "bottom": 403.37}}
+    {"ref": "TREBLE", "count": 1, "category": "Potentiometers", "value": "B10K", "location": {"page": 2, "x0": 37.0, "top": 380.41, "x1": 142.99, "bottom": 390.41}},
+    {"ref": "OUTPUT", "count": 1, "category": "Potentiometers", "value": "B10K", "location": {"page": 2, "x0": 37.0, "top": 393.37, "x1": 142.99, "bottom": 403.37}}
    ]
   }
  ],

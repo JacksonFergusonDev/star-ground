@@ -6,10 +6,10 @@
  "document": "https://guitarpcb.com/wp-content/uploads/2026/08/2023-NostalgiTone-PowerStage.pdf",
  "page": "https://guitarpcb.com/community/topic/pedal-building-guides-mandatory-reading/",
  "file_name": "2023-NostalgiTone-PowerStage.pdf",
- "sha256": "4959aa94768657e285afb562a653266f9dc9bbbce4847254016034b99aceec3f",
- "checked": "2026-11-19T18:12:32+00:00",
+ "sha256": "9518aa1f3c6b8aea51667debfaf88f0e85d9955bab0f0d5d33700b91582a484b",
+ "checked": "2026-12-17T15:42:27+00:00",
  "read_by_ocr": false,
- "verified": true,
+ "verified": false,
  "builds": [
   {
    "name": null,
@@ -47,10 +47,16 @@
     {"ref": "D2", "count": 1, "category": "Diodes", "value": "1N5817", "location": {"page": 1, "x0": 235.25, "top": 561.56, "x1": 283.46, "bottom": 569.05}},
     {"ref": "D3", "count": 1, "category": "Diodes", "value": "RED", "location": {"page": 1, "x0": 235.25, "top": 571.53, "x1": 277.9, "bottom": 579.02}},
     {"ref": "D4", "count": 1, "category": "Diodes", "value": "RED", "location": {"page": 1, "x0": 235.25, "top": 581.52, "x1": 277.9, "bottom": 589.01}},
-    {"ref": "CLR", "count": 1, "category": "Resistors", "value": "1.8k", "location": {"page": 1, "x0": 72.02, "top": 671.11, "x1": 464.77, "bottom": 679.15}},
+    {"ref": "CLR", "count": 1, "category": "Resistors", "value": "1.8k", "location": {"page": 1, "x0": 72.05, "top": 671.27, "x1": 465.14, "bottom": 679.43}},
     {"ref": "R10", "count": 1, "category": "Resistors", "value": "750", "location": {"page": 1, "x0": 82.98, "top": 581.52, "x1": 127.62, "bottom": 589.01}}
    ]
   }
  ],
- "boards": {}
+ "boards": {
+  "GAIN": [{"page": 2, "x0": 272.9, "top": 163.62, "x1": 283.7, "bottom": 170.1}],
+  "LEVEL": [{"page": 2, "x0": 394.56, "top": 163.98, "x1": 406.44, "bottom": 170.1}],
+  "C3": [{"page": 2, "x0": 303.14, "top": 234.9, "x1": 311.78, "bottom": 245.34}],
+  "TREBLE": [{"page": 2, "x0": 272.54, "top": 257.22, "x1": 289.1, "bottom": 265.5}],
+  "BASS": [{"page": 2, "x0": 394.56, "top": 257.94, "x1": 405.72, "bottom": 264.78}]
+ }
 }

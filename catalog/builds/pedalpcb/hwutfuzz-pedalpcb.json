@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb473/",
  "file_name": "HwutFuzz-PedalPCB.pdf",
  "sha256": "46f8d3fe46d3f30d56c1004f2574aa710a23693e25f3b2e2afdd893feaaa8330",
- "checked": "2026-11-19T18:48:44+00:00",
+ "checked": "2026-12-02T06:46:57+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
@@ -29,7 +29,7 @@
     {"ref": "C8", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 296.89, "x1": 145.22, "bottom": 308.89}},
     {"ref": "C9", "count": 1, "category": "Capacitors", "value": "22u", "location": {"page": 1, "x0": 37.0, "top": 311.3, "x1": 138.54, "bottom": 323.3}},
     {"ref": "C10", "count": 1, "category": "Capacitors", "value": "100u", "location": {"page": 1, "x0": 37.0, "top": 325.71, "x1": 145.22, "bottom": 337.71}},
-    {"ref": "D100", "count": 1, "category": "Diodes", "value": "1N5817", "location": {"page": 1, "x0": 37.0, "top": 354.53, "x1": 160.56, "bottom": 366.53}},
+    {"ref": "D100", "count": 1, "category": "Diodes", "value": "1N5817", "location": {"page": 1, "x0": 37.0, "top": 354.54, "x1": 160.56, "bottom": 366.54}},
     {"ref": "Q1", "count": 1, "category": "Transistors", "value": "BC109C", "location": {"page": 1, "x0": 37.0, "top": 383.35, "x1": 163.88, "bottom": 395.35}},
     {"ref": "Q2", "count": 1, "category": "Transistors", "value": "BC109C", "location": {"page": 1, "x0": 37.0, "top": 397.77, "x1": 163.88, "bottom": 409.77}},
     {"ref": "BIAS", "count": 1, "category": "Potentiometers", "value": "50K", "location": {"page": 1, "x0": 37.0, "top": 426.59, "x1": 139.87, "bottom": 438.59}},
@@ -63,6 +63,6 @@
   "C10": [{"page": 0, "x0": 422.94, "top": 499.72, "x1": 436.98, "bottom": 521.32}, {"page": 2, "x0": 150.82, "top": 489.36, "x1": 159.46, "bottom": 501.6}],
   "C2": [{"page": 0, "x0": 141.42, "top": 501.52, "x1": 154.74, "bottom": 519.16}, {"page": 2, "x0": 223.22, "top": 323.4, "x1": 230.78, "bottom": 328.8}],
   "C1": [{"page": 0, "x0": 298.14, "top": 501.88, "x1": 312.18, "bottom": 517.72}],
-  "R1": [{"page": 0, "x0": 244.86, "top": 502.6, "x1": 257.46, "bottom": 517.37}, {"page": 2, "x0": 143.98, "top": 328.08, "x1": 151.18, "bottom": 336.36}]
+  "R1": [{"page": 0, "x0": 244.86, "top": 502.6, "x1": 257.46, "bottom": 517.36}, {"page": 2, "x0": 143.98, "top": 328.08, "x1": 151.18, "bottom": 336.36}]
  }
 }

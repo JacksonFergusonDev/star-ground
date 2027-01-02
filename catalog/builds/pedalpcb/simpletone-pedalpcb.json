@@ -1,13 +1,13 @@
 {
  "id": "simpletone-pedalpcb",
  "publisher": "pedalpcb",
- "title": "Simpletone Distortion",
- "effects": ["distortion"],
+ "title": "Simpletone Distor tion",
+ "effects": ["overdrive", "distortion"],
  "document": "https://docs.pedalpcb.com/project/Simpletone-PedalPCB.pdf",
  "page": "https://www.pedalpcb.com/product/pcb624/",
  "file_name": "Simpletone-PedalPCB.pdf",
  "sha256": "641bf5f9360ddad117f2f7b3d48d652017ee1bcb360b1b9ca0e306c0f19c5530",
- "checked": "2026-11-19T19:27:59+00:00",
+ "checked": "2026-12-02T07:22:48+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [

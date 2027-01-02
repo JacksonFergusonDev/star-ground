@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb626/",
  "file_name": "VibroBot-PedalPCB.pdf",
  "sha256": "082b17f3e7ab527ea3a0af2520cd3ebdf2b110e8d3b7035ecfc0461020181515",
- "checked": "2026-11-14T16:26:07+00:00",
+ "checked": "2026-12-02T07:23:19+00:00",
  "read_by_ocr": false,
  "verified": false,
  "builds": [
@@ -15,7 +15,7 @@
    "name": null,
    "parts": [
     {"ref": "R1", "count": 1, "category": "Resistors", "value": "1M", "location": {"page": 1, "x0": 37.0, "top": 106.44, "x1": 135.19, "bottom": 118.44}},
-    {"ref": "R2", "count": 1, "category": "Resistors", "value": "10k", "location": {"page": 1, "x0": 37.0, "top": 118.77, "x1": 139.87, "bottom": 130.77}},
+    {"ref": "R2", "count": 1, "category": "Resistors", "value": "10k", "location": {"page": 1, "x0": 37.0, "top": 118.78, "x1": 139.87, "bottom": 130.78}},
     {"ref": "R6", "count": 1, "category": "Resistors", "value": "10k", "location": {"page": 1, "x0": 37.0, "top": 168.11, "x1": 139.87, "bottom": 180.11}},
     {"ref": "R7", "count": 1, "category": "Resistors", "value": "10k", "location": {"page": 1, "x0": 37.0, "top": 180.44, "x1": 139.87, "bottom": 192.44}},
     {"ref": "R10", "count": 1, "category": "Resistors", "value": "10k", "location": {"page": 1, "x0": 37.0, "top": 217.43, "x1": 139.87, "bottom": 229.43}},
@@ -47,7 +47,7 @@
     {"ref": "C6", "count": 1, "category": "Capacitors", "value": "220n", "location": {"page": 1, "x0": 37.0, "top": 488.75, "x1": 145.22, "bottom": 500.75}},
     {"ref": "C100", "count": 1, "category": "Capacitors", "value": "100u", "location": {"page": 1, "x0": 37.0, "top": 501.08, "x1": 145.22, "bottom": 513.08}},
     {"ref": "C101", "count": 1, "category": "Capacitors", "value": "10u", "location": {"page": 1, "x0": 37.0, "top": 513.41, "x1": 138.54, "bottom": 525.41}},
-    {"ref": "D100", "count": 1, "category": "Diodes", "value": "1N5817", "location": {"page": 1, "x0": 37.0, "top": 538.08, "x1": 160.56, "bottom": 550.08}},
+    {"ref": "D100", "count": 1, "category": "Diodes", "value": "1N5817", "location": {"page": 1, "x0": 37.0, "top": 538.07, "x1": 160.56, "bottom": 550.07}},
     {"ref": "Q1", "count": 1, "category": "Transistors", "value": "2N7000", "location": {"page": 1, "x0": 37.0, "top": 562.74, "x1": 160.56, "bottom": 574.74}},
     {"ref": "IC1", "count": 1, "category": "ICs", "value": "TLC2262", "location": {"page": 1, "x0": 37.0, "top": 587.4, "x1": 167.89, "bottom": 599.4}},
     {"ref": "IC2", "count": 1, "category": "ICs", "value": "LM741", "location": {"page": 1, "x0": 37.0, "top": 599.74, "x1": 155.21, "bottom": 611.74}},

@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb628/",
  "file_name": "HuzzyFuzz-PedalPCB.pdf",
  "sha256": "292e54469442f84d06f6e726255dd8bc66b35c4bc4f4617d43da5aee04f1cfb7",
- "checked": "2026-11-19T19:29:21+00:00",
+ "checked": "2026-12-02T07:23:54+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
@@ -29,7 +29,7 @@
     {"ref": "R102", "count": 1, "category": "Resistors", "value": "100k", "location": {"page": 1, "x0": 37.0, "top": 282.48, "x1": 146.55, "bottom": 294.48}},
     {"ref": "CLR", "count": 1, "category": "Resistors", "value": "4.7k", "location": {"page": 1, "x0": 37.0, "top": 296.89, "x1": 139.87, "bottom": 308.89}},
     {"ref": "C1", "count": 1, "category": "Capacitors", "value": "47n", "location": {"page": 1, "x0": 37.0, "top": 325.71, "x1": 138.54, "bottom": 337.71}},
-    {"ref": "C3", "count": 1, "category": "Capacitors", "value": "47n", "location": {"page": 1, "x0": 37.0, "top": 354.53, "x1": 138.54, "bottom": 366.53}},
+    {"ref": "C3", "count": 1, "category": "Capacitors", "value": "47n", "location": {"page": 1, "x0": 37.0, "top": 354.54, "x1": 138.54, "bottom": 366.54}},
     {"ref": "C4", "count": 1, "category": "Capacitors", "value": "47n", "location": {"page": 1, "x0": 37.0, "top": 368.94, "x1": 138.54, "bottom": 380.94}},
     {"ref": "C2", "count": 1, "category": "Capacitors", "value": "220p", "location": {"page": 1, "x0": 37.0, "top": 340.12, "x1": 145.22, "bottom": 352.12}},
     {"ref": "C7", "count": 1, "category": "Capacitors", "value": "220p", "location": {"page": 1, "x0": 37.0, "top": 412.18, "x1": 145.22, "bottom": 424.18}},

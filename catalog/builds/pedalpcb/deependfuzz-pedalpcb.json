@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb679/",
  "file_name": "DeepEndFuzz-PedalPCB.pdf",
  "sha256": "5b18ad91ca53f9f9d70e658ca87bacb2ba04ddae8c670182625d0bdaf3941267",
- "checked": "2026-11-19T19:43:43+00:00",
+ "checked": "2026-12-02T07:35:08+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
@@ -35,7 +35,7 @@
     {"ref": "R24", "count": 1, "category": "Resistors", "value": "10k", "location": {"page": 1, "x0": 37.0, "top": 331.2, "x1": 136.32, "bottom": 341.2}},
     {"ref": "R28", "count": 1, "category": "Resistors", "value": "10k", "location": {"page": 1, "x0": 37.0, "top": 370.78, "x1": 136.32, "bottom": 380.78}},
     {"ref": "R8", "count": 1, "category": "Resistors", "value": "470k", "location": {"page": 1, "x0": 37.0, "top": 172.9, "x1": 141.88, "bottom": 182.9}},
-    {"ref": "R11", "count": 1, "category": "Resistors", "value": "220k", "location": {"page": 1, "x0": 37.0, "top": 202.59, "x1": 141.88, "bottom": 212.59}},
+    {"ref": "R11", "count": 1, "category": "Resistors", "value": "220k", "location": {"page": 1, "x0": 37.0, "top": 202.58, "x1": 141.88, "bottom": 212.58}},
     {"ref": "R13", "count": 1, "category": "Resistors", "value": "470", "location": {"page": 1, "x0": 37.0, "top": 222.37, "x1": 142.43, "bottom": 232.37}},
     {"ref": "R14", "count": 1, "category": "Resistors", "value": "470", "location": {"page": 1, "x0": 37.0, "top": 232.27, "x1": 142.43, "bottom": 242.27}},
     {"ref": "R16", "count": 1, "category": "Resistors", "value": "22k", "location": {"page": 1, "x0": 37.0, "top": 252.05, "x1": 136.32, "bottom": 262.05}},
@@ -45,7 +45,7 @@
     {"ref": "R25", "count": 1, "category": "Resistors", "value": "15k", "location": {"page": 1, "x0": 37.0, "top": 341.1, "x1": 136.32, "bottom": 351.1}},
     {"ref": "R30", "count": 1, "category": "Resistors", "value": "120k", "location": {"page": 1, "x0": 37.0, "top": 390.56, "x1": 141.88, "bottom": 400.56}},
     {"ref": "R100", "count": 1, "category": "Resistors", "value": "4.7k", "location": {"page": 1, "x0": 37.0, "top": 400.46, "x1": 136.31, "bottom": 410.46}},
-    {"ref": "C1", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 420.25, "x1": 140.77, "bottom": 430.25}},
+    {"ref": "C1", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 420.24, "x1": 140.77, "bottom": 430.24}},
     {"ref": "C15", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 558.76, "x1": 140.77, "bottom": 568.76}},
     {"ref": "C2", "count": 1, "category": "Capacitors", "value": "1n", "location": {"page": 1, "x0": 37.0, "top": 430.14, "x1": 129.64, "bottom": 440.14}},
     {"ref": "C12", "count": 1, "category": "Capacitors", "value": "1n", "location": {"page": 1, "x0": 37.0, "top": 529.08, "x1": 129.64, "bottom": 539.08}},
@@ -74,7 +74,7 @@
     {"ref": "VOLUME", "count": 1, "category": "Potentiometers", "value": "B100K", "location": {"page": 1, "x0": 37.0, "top": 717.05, "x1": 148.55, "bottom": 727.05}},
     {"ref": "TONE", "count": 1, "category": "Potentiometers", "value": "B100K", "location": {"page": 1, "x0": 37.0, "top": 736.84, "x1": 148.55, "bottom": 746.84}},
     {"ref": "BLEND", "count": 1, "category": "Potentiometers", "value": "B100K", "location": {"page": 1, "x0": 37.0, "top": 746.73, "x1": 148.55, "bottom": 756.73}},
-    {"ref": "GAIN", "count": 1, "category": "Potentiometers", "value": "B50K", "location": {"page": 1, "x0": 37.0, "top": 726.95, "x1": 142.98, "bottom": 736.95}}
+    {"ref": "GAIN", "count": 1, "category": "Potentiometers", "value": "B50K", "location": {"page": 1, "x0": 37.0, "top": 726.95, "x1": 142.99, "bottom": 736.95}}
    ]
   }
  ],

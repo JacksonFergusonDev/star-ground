@@ -1,0 +1,52 @@
+{
+ "id": "chickenhead",
+ "publisher": "pedalpcb",
+ "title": "Chicken Head",
+ "effects": ["fuzz"],
+ "document": "https://docs.pedalpcb.com/project/Chickenhead.pdf",
+ "page": "https://www.pedalpcb.com/product/chickenhead/",
+ "file_name": "Chickenhead.pdf",
+ "sha256": "7f5fac18a6583f9f8eae0122fae6305895a8614b96e3eca162c350d069c4723a",
+ "checked": "2026-11-30T20:21:19+00:00",
+ "read_by_ocr": false,
+ "verified": false,
+ "builds": [
+  {
+   "name": null,
+   "parts": [
+    {"ref": "R1", "count": 1, "category": "Resistors", "value": "1M", "location": {"page": 1, "x0": 36.0, "top": 101.51, "x1": 85.86, "bottom": 110.51}},
+    {"ref": "R4", "count": 1, "category": "Resistors", "value": "1M", "location": {"page": 1, "x0": 36.0, "top": 133.91, "x1": 85.86, "bottom": 142.91}},
+    {"ref": "C2", "count": 1, "category": "Capacitors", "value": "5n", "location": {"page": 1, "x0": 222.61, "top": 101.51, "x1": 270.13, "bottom": 110.51}},
+    {"ref": "Q1", "count": 1, "category": "Transistors", "value": "CV7112", "location": {"page": 1, "x0": 409.22, "top": 101.51, "x1": 480.5, "bottom": 110.51}},
+    {"ref": "R2", "count": 1, "category": "Resistors", "value": "470k", "location": {"page": 1, "x0": 36.0, "top": 112.31, "x1": 95.22, "bottom": 121.31}},
+    {"ref": "C3", "count": 1, "category": "Capacitors", "value": "22u", "location": {"page": 1, "x0": 222.61, "top": 112.31, "x1": 275.89, "bottom": 121.31}},
+    {"ref": "R3", "count": 1, "category": "Resistors", "value": "68k", "location": {"page": 1, "x0": 36.0, "top": 123.11, "x1": 89.64, "bottom": 132.11}},
+    {"ref": "C4", "count": 1, "category": "Capacitors", "value": "10n", "location": {"page": 1, "x0": 222.61, "top": 123.11, "x1": 275.71, "bottom": 132.11}},
+    {"ref": "C6", "count": 1, "category": "Capacitors", "value": "47u", "location": {"page": 1, "x0": 222.61, "top": 133.91, "x1": 275.89, "bottom": 142.91}},
+    {"ref": "D1", "count": 1, "category": "Diodes", "value": "1N5817", "location": {"page": 1, "x0": 409.22, "top": 133.91, "x1": 479.78, "bottom": 142.91}},
+    {"ref": "R6", "count": 1, "category": "Resistors", "value": "4.7k", "location": {"page": 1, "x0": 36.0, "top": 144.71, "x1": 89.64, "bottom": 153.71}},
+    {"ref": "C7", "count": 1, "category": "Capacitors", "value": "2.2u", "location": {"page": 1, "x0": 222.61, "top": 144.71, "x1": 275.89, "bottom": 153.71}},
+    {"ref": "RANGE", "count": 1, "category": "Potentiometers", "value": "B100K", "location": {"page": 1, "x0": 409.22, "top": 166.31, "x1": 475.1, "bottom": 175.31}},
+    {"ref": "BOOST", "count": 1, "category": "Potentiometers", "value": "A10K", "location": {"page": 1, "x0": 409.22, "top": 177.11, "x1": 468.98, "bottom": 186.11}},
+    {"ref": "BIAS", "count": 1, "category": "Potentiometers", "value": "5K", "location": {"page": 1, "x0": 409.22, "top": 209.51, "x1": 457.28, "bottom": 218.51}}
+   ]
+  }
+ ],
+ "boards": {
+  "RANGE": [{"page": 0, "x0": 174.55, "top": 216.73, "x1": 190.39, "bottom": 259.57}, {"page": 2, "x0": 215.82, "top": 506.19, "x1": 228.42, "bottom": 542.91}],
+  "BOOST": [{"page": 0, "x0": 500.71, "top": 216.73, "x1": 516.55, "bottom": 259.21}],
+  "Q1": [{"page": 0, "x0": 312.53, "top": 280.45, "x1": 329.81, "bottom": 294.13}],
+  "C6": [{"page": 0, "x0": 443.47, "top": 297.37, "x1": 456.43, "bottom": 316.09}, {"page": 2, "x0": 516.42, "top": 534.63, "x1": 532.62, "bottom": 545.79}],
+  "BIAS": [{"page": 0, "x0": 111.55, "top": 372.25, "x1": 142.87, "bottom": 388.81}, {"page": 2, "x0": 306.54, "top": 323.31, "x1": 333.54, "bottom": 338.07}],
+  "C2": [{"page": 0, "x0": 199.75, "top": 397.45, "x1": 216.31, "bottom": 418.33}, {"page": 2, "x0": 242.46, "top": 466.95, "x1": 255.78, "bottom": 483.51}],
+  "R4": [{"page": 0, "x0": 300.55, "top": 397.81, "x1": 314.95, "bottom": 418.69}, {"page": 2, "x0": 253.62, "top": 234.03, "x1": 270.54, "bottom": 245.91}],
+  "R2": [{"page": 0, "x0": 350.23, "top": 397.81, "x1": 365.71, "bottom": 416.89}, {"page": 2, "x0": 205.38, "top": 418.71, "x1": 224.46, "bottom": 433.47}],
+  "R1": [{"page": 0, "x0": 250.51, "top": 398.17, "x1": 264.19, "bottom": 415.09}, {"page": 2, "x0": 315.9, "top": 572.43, "x1": 330.66, "bottom": 583.23}],
+  "R6": [{"page": 0, "x0": 326.11, "top": 398.17, "x1": 339.79, "bottom": 416.53}, {"page": 2, "x0": 404.82, "top": 502.59, "x1": 416.7, "bottom": 519.51}],
+  "D1": [{"page": 0, "x0": 375.07, "top": 398.17, "x1": 391.27, "bottom": 415.09}, {"page": 2, "x0": 471.42, "top": 551.19, "x1": 483.66, "bottom": 565.23}],
+  "C4": [{"page": 2, "x0": 190.26, "top": 271.11, "x1": 201.42, "bottom": 288.03}],
+  "C3": [{"page": 2, "x0": 318.06, "top": 300.27, "x1": 334.62, "bottom": 312.15}],
+  "R3": [{"page": 2, "x0": 315.18, "top": 421.23, "x1": 331.74, "bottom": 432.75}],
+  "C7": [{"page": 2, "x0": 187.74, "top": 466.59, "x1": 200.7, "bottom": 483.87}]
+ }
+}

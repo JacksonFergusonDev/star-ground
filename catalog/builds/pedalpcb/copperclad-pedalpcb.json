@@ -7,7 +7,7 @@
  "page": "https://www.pedalpcb.com/product/pcb569/",
  "file_name": "CopperClad-PedalPCB.pdf",
  "sha256": "b6433a7c7f43c971eb7bf4f7939ce91879cbc7b6723ba4ddd9e71d09e81a08f2",
- "checked": "2026-11-19T19:13:59+00:00",
+ "checked": "2026-12-02T07:09:28+00:00",
  "read_by_ocr": false,
  "verified": true,
  "builds": [
@@ -24,7 +24,7 @@
     {"ref": "C2", "count": 1, "category": "Capacitors", "value": "33n", "location": {"page": 1, "x0": 37.0, "top": 216.46, "x1": 138.54, "bottom": 228.46}},
     {"ref": "C3", "count": 1, "category": "Capacitors", "value": "47u", "location": {"page": 1, "x0": 37.0, "top": 229.99, "x1": 138.54, "bottom": 241.99}},
     {"ref": "C4", "count": 1, "category": "Capacitors", "value": "100p", "location": {"page": 1, "x0": 37.0, "top": 243.52, "x1": 145.22, "bottom": 255.52}},
-    {"ref": "C100", "count": 1, "category": "Capacitors", "value": "100u", "location": {"page": 1, "x0": 37.0, "top": 257.04, "x1": 145.22, "bottom": 269.04}},
+    {"ref": "C100", "count": 1, "category": "Capacitors", "value": "100u", "location": {"page": 1, "x0": 37.0, "top": 257.05, "x1": 145.22, "bottom": 269.05}},
     {"ref": "C101", "count": 1, "category": "Capacitors", "value": "100n", "location": {"page": 1, "x0": 37.0, "top": 270.57, "x1": 145.22, "bottom": 282.57}},
     {"ref": "D1", "count": 1, "category": "Diodes", "value": "1N4148", "location": {"page": 1, "x0": 37.0, "top": 297.63, "x1": 160.56, "bottom": 309.63}},
     {"ref": "D2", "count": 1, "category": "Diodes", "value": "D9E", "location": {"page": 1, "x0": 37.0, "top": 311.16, "x1": 141.87, "bottom": 323.16}},
